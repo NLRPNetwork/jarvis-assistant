@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>J.A.R.V.I.S.</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #030811;
+      color: #d9efff;
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+    }
+    header {
+      padding: 22px;
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid #123b58;
+    }
+    .brand {
+      color: #48caff;
+      letter-spacing: 5px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+    .status { color: #55e5ae; font-size: 12px; }
+    main {
+      max-width: 950px;
+      margin: auto;
+      padding: 35px 20px;
+      text-align: center;
+    }
+    .core {
+      width: 210px;
+      height: 210px;
+      margin: 35px auto;
+      border: 2px solid #168bd4;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 35px #087bb966,
+                  inset 0 0 35px #087bb966;
+      animation: pulse 3s infinite;
+    }
+    .core-inner {
+      width: 135px;
+      height: 135px;
+      border: 2px solid #54cfff;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #69d7ff;
+      font-size: 34px;
+    }
+    @keyframes pulse {
+      50% { box-shadow: 0 0 65px #168bd488,
+                   inset 0 0 45px #168bd488; }
+    }
+    h1 { letter-spacing: 6px; font-size: 25px; }
+    .subtitle { color: #648ba5; font-size: 12px; }
+    .panel {
+      border: 1px solid #123b58;
+      background: #071421;
+      border-radius: 12px;
+      padding: 18px;
+      margin-top: 25px;
+      text-align: left;
+    }
+    .panel h3 {
+      color: #53caff;
+      font-size: 12px;
+      letter-spacing: 2px;
+    }
+    .chat {
+      display: flex;
+      gap: 8px;
+      margin-top: 15px;
+    }
+    input {
+      min-width: 0;
+      flex: 1;
+      padding: 13px;
+      border-radius: 7px;
+      border: 1px solid #164a6a;
+      background: #030b14;
+      color: white;
+    }
+    button {
+      background: #087bb9;
+      border: 0;
+      color: white;
+      padding: 12px 17px;
+      border-radius: 7px;
+    }
+    #response { color: #9fc8df; font-size: 14px; }
+    footer {
+      color: #42647a;
+      font-size: 11px;
+      margin-top: 35px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">J.A.R.V.I.S.</div>
+    <div class="status">● SYSTEM ONLINE</div>
+  </header>
+
+  <main>
+    <div class="subtitle">JUST A RATHER VERY INTELLIGENT SYSTEM</div>
+    <div class="core">
+      <div class="core-inner">J</div>
+    </div>
+
+    <h1>GOOD EVENING</h1>
+    <p class="subtitle">HOW MAY I ASSIST YOU?</p>
+
+    <section class="panel">
+      <h3>ASSISTANT TERMINAL</h3>
+      <p id="response">JARVIS interface initialized. Awaiting input.</p>
+      <div class="chat">
+        <input id="command" placeholder="Talk to JARVIS...">
+        <button onclick="send()">SEND</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h3>SYSTEM MODULES</h3>
+      <p>VOICE SYSTEM · INITIALIZING</p>
+      <p>VISION SYSTEM · STANDBY</p>
+      <p>MEMORY CORE · STANDBY</p>
+      <p>INTERNET ACCESS · STANDBY</p>
+      <p>INTEGRATIONS · STANDBY</p>
+    </section>
+
+    <footer>J.A.R.V.I.S. PROJECT 001 · STARK INDUSTRIES</footer>
+  </main>
+
+  <script>
+    function send() {
+      const input = document.getElementById("command");
+      const response = document.getElementById("response");
+      if (!input.value.trim()) return;
+      response.textContent =
+        "Command received: " + input.value +
+        ". AI connection is not configured yet.";
+      input.value = "";
+    }
+  </script>
+</body>
+</html>
