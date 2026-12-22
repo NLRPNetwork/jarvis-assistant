@@ -1,12 +1,12 @@
 
 module.exports = async (req, res) => {
   const allowedOrigin = "https://urfavlabs.github.io";
-  const origin = req.headers.origin;
 
-  if (origin === allowedOrigin) {
+  if (req.headers.origin === allowedOrigin) {
     res.setHeader("Access-Control-Allow-Origin", allowedOrigin);
   }
 
+  res.setHeader("Vary", "Origin");
   res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
 
@@ -15,30 +15,24 @@ module.exports = async (req, res) => {
   }
 
   if (req.method !== "POST") {
-    return res.status(405).json({
-      error: "Method not allowed"
-    });
+    return res.status(405).json({ error: "Method not allowed." });
   }
 
   const message = req.body?.message;
 
   if (typeof message !== "string" || !message.trim()) {
-    return res.status(400).json({
-      error: "Please send a message."
-    });
+    return res.status(400).json({ error: "Please enter a message." });
   }
 
   if (message.length > 8000) {
-    return res.status(413).json({
-      error: "Message is too long."
-    });
+    return res.status(413).json({ error: "Message is too long." });
   }
 
   const apiKey = process.env.OPENAI_API_KEY;
 
   if (!apiKey) {
     return res.status(500).json({
-      error: "AI connection is not configured."
+      error: "OPENAI_API_KEY is missing from Vercel."
     });
   }
 
@@ -54,9 +48,9 @@ module.exports = async (req, res) => {
         body: JSON.stringify({
           model: "gpt-6.3-astra",
           instructions:
-            "You are J.A.R.V.I.S., a highly capable personal AI assistant. Be intelligent, helpful, clear and conversational. Your name is JARVIS. Never claim to have performed an action unless it actually happened. Be honest about your capabilities.",
+            "You are J.A.R.V.I.S., a highly capable personal AI assistant. Be intelligent, conversational, and helpful. Your name is JARVIS. Be honest about your capabilities and never claim to perform actions you did not perform.",
           input: message,
-          max_output_tokens: 500,
+          max_output_tokens: 700,
           store: false
         })
       }
@@ -65,16 +59,21 @@ module.exports = async (req, res) => {
     const data = await response.json();
 
     if (!response.ok) {
+      const reason =
+        data?.error?.message || "Unknown provider error.";
+
       return res.status(502).json({
-        error: "The AI provider returned an error."
+        error: `OpenAI error ${response.status}: ${reason}`
       });
     }
 
-    const reply = (data.output || [])
-      .flatMap(item => item.content || [])
-      .filter(item => item.type === "output_text")
-      .map(item => item.text)
-      .join("\n");
+    const reply =
+      data.output_text ||
+      (data.output || [])
+        .flatMap(item => item.content || [])
+        .filter(item => item.type === "output_text")
+        .map(item => item.text)
+        .join("\n");
 
     return res.status(200).json({
       reply: reply || "I couldn't generate a response."
@@ -82,7 +81,7 @@ module.exports = async (req, res) => {
 
   } catch (error) {
     return res.status(500).json({
-      error: "Unable to reach the AI service."
+      error: "Backend error: " + error.message
     });
   }
 };
