@@ -4,1031 +4,1169 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#050b14">
-<title>J.A.R.V.I.S. | Stark Command</title>
+<meta name="theme-color" content="#03060c">
+<title>J.A.R.V.I.S. | Advanced Command</title>
 <style>
-:root {
- --accent:#20d9ff;
- --glow:#087cff;
- --bg:#050b14;
- --panel:#0a1725;
- --line:#17415a;
- --text:#e4f7ff;
- --muted:#83a9bb;
+:root{
+--bg:#03060c;
+--panel:#080e18;
+--panel2:#0c1522;
+--line:#17283b;
+--blue:#168cff;
+--cyan:#45c8ff;
+--text:#dcecff;
+--muted:#71869e;
+--green:#42d9a0;
 }
 *{box-sizing:border-box}
 body{
- margin:0;background:radial-gradient(circle at 65% 0%,#102b43,#050b14 48%,#02050a);
- color:var(--text);font:14px Arial,sans-serif;min-height:100vh
+margin:0;
+background:
+radial-gradient(ellipse at 50% -20%,#10233c 0%,transparent 55%),
+#03060c;
+color:var(--text);
+font-family:Arial,sans-serif;
+min-height:100vh;
 }
 body:before{
- content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;
- background-image:linear-gradient(var(--line) 1px,transparent 1px),
- linear-gradient(90deg,var(--line) 1px,transparent 1px);
- background-size:38px 38px
+content:"";
+position:fixed;
+inset:0;
+pointer-events:none;
+opacity:.12;
+background-image:
+linear-gradient(#1c3854 1px,transparent 1px),
+linear-gradient(90deg,#1c3854 1px,transparent 1px);
+background-size:42px 42px;
 }
 header{
- height:66px;position:sticky;top:0;z-index:10;
- display:flex;align-items:center;justify-content:space-between;
- padding:0 24px;background:#040b13ed;border-bottom:1px solid var(--line)
+height:70px;
+position:sticky;
+top:0;
+z-index:10;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 25px;
+background:#03070df2;
+border-bottom:1px solid var(--line);
+backdrop-filter:blur(15px);
 }
-.brand{font-weight:bold;letter-spacing:5px;color:var(--accent);font-size:19px}
-.brand small{display:block;font-size:8px;letter-spacing:3px;color:var(--muted);margin-top:4px}
-.topright{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:11px}
-.online{color:#6fffc0}
-.shell{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:calc(100vh - 66px)}
+.brand{
+font-size:19px;
+font-weight:bold;
+letter-spacing:5px;
+color:var(--cyan);
+text-shadow:0 0 15px #168cff55;
+}
+.brand small{
+display:block;
+font-size:8px;
+letter-spacing:3px;
+color:var(--muted);
+margin-top:5px;
+}
+.status{
+font-size:10px;
+letter-spacing:1px;
+color:var(--green);
+}
+.layout{
+display:grid;
+grid-template-columns:225px 1fr;
+min-height:calc(100vh - 70px);
+}
 aside{
- position:sticky;top:66px;height:calc(100vh - 66px);
- overflow:auto;padding:18px 12px;background:#030a12c9;
- border-right:1px solid var(--line)
+position:sticky;
+top:70px;
+height:calc(100vh - 70px);
+overflow:auto;
+padding:20px 12px;
+background:#040912;
+border-right:1px solid var(--line);
 }
-.navlabel{font-size:9px;letter-spacing:2px;color:#587c91;padding:14px 10px 7px}
+.navlabel{
+font-size:9px;
+letter-spacing:2px;
+color:#506781;
+padding:15px 10px 7px;
+}
 .nav button{
- display:flex;align-items:center;gap:12px;width:100%;padding:12px 13px;
- margin:3px 0;border:1px solid transparent;background:transparent;
- color:#9dbdce;text-align:left;border-radius:8px;cursor:pointer;font-size:12px
+display:flex;
+align-items:center;
+gap:12px;
+width:100%;
+text-align:left;
+padding:12px;
+margin:3px 0;
+border:1px solid transparent;
+background:transparent;
+color:#8ca3bb;
+border-radius:7px;
+cursor:pointer;
+font-size:12px;
 }
 .nav button:hover,.nav button.active{
- color:white;background:#20d9ff18;border-color:var(--line)
+background:#10243a;
+border-color:#21486b;
+color:white;
 }
-.ico{width:20px;text-align:center;color:var(--accent);font-size:16px}
-main{width:100%;max-width:1600px;margin:auto;padding:26px 35px 50px}
+.nav button span{
+color:var(--cyan);
+font-size:17px;
+width:20px;
+}
+main{
+width:100%;
+max-width:1600px;
+margin:auto;
+padding:30px;
+}
 .page{display:none}
 .page.active{display:block}
-.eyebrow{color:var(--accent);font-size:10px;letter-spacing:3px}
-.heading{font-size:clamp(22px,3vw,31px);font-weight:500;letter-spacing:2px;margin:8px 0}
-.sub{color:var(--muted);font-size:12px;line-height:1.6}
-.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:15px}
+.eyebrow{
+font-size:10px;
+letter-spacing:3px;
+color:var(--cyan);
+}
+.heading{
+font-size:29px;
+letter-spacing:2px;
+font-weight:500;
+margin:10px 0;
+}
+.sub{
+color:var(--muted);
+font-size:12px;
+line-height:1.7;
+}
+.grid{
+display:grid;
+grid-template-columns:repeat(12,minmax(0,1fr));
+gap:15px;
+}
 .panel{
- background:linear-gradient(145deg,#0c1e2d,#07121e);
- border:1px solid var(--line);border-radius:12px;padding:18px;
- box-shadow:0 12px 35px #0005;min-width:0
+background:linear-gradient(145deg,#0b1421,#070d16);
+border:1px solid var(--line);
+border-radius:10px;
+padding:19px;
+box-shadow:0 12px 35px #0005;
+min-width:0;
 }
-.span8{grid-column:span 8}
-.span7{grid-column:span 7}
-.span6{grid-column:span 6}
-.span5{grid-column:span 5}
-.span4{grid-column:span 4}
-.span12{grid-column:span 12}
-.panel h2{margin:0 0 14px;color:var(--accent);font-size:11px;letter-spacing:2px}
-.big{font-size:28px;color:var(--accent);margin:12px 0}
-.statrow{
- display:flex;justify-content:space-between;gap:10px;padding:10px 0;
- border-bottom:1px solid #173246;color:var(--muted)
+.panel h2{
+color:var(--cyan);
+font-size:10px;
+letter-spacing:2px;
+margin:0 0 15px;
 }
-.statrow strong{color:var(--text);font-weight:500}
-.reactorbox{display:grid;place-items:center;min-height:235px}
-.reactor{
- width:135px;height:135px;border:2px solid var(--accent);border-radius:50%;
- display:grid;place-items:center;position:relative;
- box-shadow:0 0 30px var(--glow),inset 0 0 25px var(--glow);
- animation:pulse 3s infinite
+.s4{grid-column:span 4}
+.s5{grid-column:span 5}
+.s6{grid-column:span 6}
+.s7{grid-column:span 7}
+.s8{grid-column:span 8}
+.s12{grid-column:span 12}
+.big{
+font-size:25px;
+color:var(--cyan);
+margin:15px 0;
 }
-.reactor:before,.reactor:after{
- content:"";position:absolute;inset:-15px;border:1px solid var(--accent);
- border-radius:50%;animation:spin 12s linear infinite
+.stat{
+display:flex;
+justify-content:space-between;
+gap:10px;
+padding:11px 0;
+border-bottom:1px solid #172638;
+color:var(--muted);
+font-size:11px;
 }
-.reactor:after{inset:-27px;border-style:dashed;animation-direction:reverse}
-.core{
- width:48px;height:48px;border-radius:50%;background:#d7fbff;
- box-shadow:0 0 32px 12px var(--accent)
-}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes pulse{50%{filter:brightness(1.5)}}
+.stat strong{color:var(--text)}
 button{
- background:#0b2940;border:1px solid var(--line);color:var(--accent);
- border-radius:7px;padding:10px 13px;cursor:pointer;font-size:11px
+background:#0c2035;
+border:1px solid #1b4263;
+color:var(--cyan);
+padding:10px 13px;
+border-radius:6px;
+cursor:pointer;
+font-size:10px;
+letter-spacing:.5px;
 }
-button:hover{background:#12415e;border-color:var(--accent)}
-button.primary{background:var(--glow);color:white;border-color:var(--accent)}
+button:hover{
+background:#123451;
+border-color:var(--cyan);
+}
+.primary{
+background:#075a9e;
+border-color:#168cff;
+color:white;
+}
 input,textarea{
- width:100%;padding:12px;background:#04101b;border:1px solid var(--line);
- border-radius:7px;color:var(--text);outline:none;margin:5px 0
+width:100%;
+background:#030912;
+border:1px solid #1a3047;
+color:var(--text);
+padding:12px;
+border-radius:6px;
+margin:5px 0;
+outline:none;
 }
-input:focus,textarea:focus{border-color:var(--accent)}
-textarea{min-height:95px;resize:vertical}
-.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:10px}
+input:focus,textarea:focus{border-color:var(--cyan)}
+textarea{min-height:100px;resize:vertical}
+.actions{
+display:flex;
+flex-wrap:wrap;
+gap:8px;
+margin-top:12px;
+}
+.tiles{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(120px,1fr));
+gap:10px;
+}
 .tile{
- display:flex;flex-direction:column;gap:9px;text-decoration:none;color:var(--text);
- padding:15px;border:1px solid var(--line);border-radius:9px;
- background:#071725;min-height:88px
+display:flex;
+flex-direction:column;
+gap:10px;
+padding:16px;
+min-height:90px;
+text-decoration:none;
+color:var(--text);
+background:#081321;
+border:1px solid var(--line);
+border-radius:8px;
 }
-.tile:hover{border-color:var(--accent);transform:translateY(-2px)}
-.tile b{font-size:21px;color:var(--accent)}
+.tile:hover{
+border-color:var(--blue);
+background:#0d1c2d;
+}
+.tile b{
+font-size:21px;
+color:var(--cyan);
+}
 .tile span{font-size:11px}
 .chatlog{
- height:330px;overflow:auto;background:#030b13;border:1px solid var(--line);
- border-radius:8px;padding:12px
+height:330px;
+overflow:auto;
+padding:12px;
+background:#030810;
+border:1px solid var(--line);
+border-radius:7px;
 }
-.msg{padding:10px;margin:7px 0;background:#0b2030;border-left:2px solid var(--accent);border-radius:4px;line-height:1.5;overflow-wrap:anywhere}
-.msg.user{border-color:#9baec0}
-.muted{color:var(--muted);font-size:11px}
-.camera{
- min-height:260px;background:#010408;border:1px solid var(--line);
- display:grid;place-items:center;border-radius:8px;overflow:hidden
+.msg{
+padding:11px;
+margin:8px 0;
+background:#0b1b2b;
+border-left:2px solid var(--cyan);
+border-radius:4px;
+line-height:1.5;
+overflow-wrap:anywhere;
 }
-.camera video{width:100%;max-height:460px;object-fit:cover}
+.msg.user{border-color:#69849e}
+.muted{font-size:11px;color:var(--muted)}
+.reactorbox{
+min-height:220px;
+display:grid;
+place-items:center;
+}
+.reactor{
+width:120px;
+height:120px;
+border:2px solid var(--cyan);
+border-radius:50%;
+display:grid;
+place-items:center;
+position:relative;
+box-shadow:0 0 25px #168cff66,inset 0 0 25px #168cff55;
+animation:pulse 3s infinite;
+}
+.reactor:before,.reactor:after{
+content:"";
+position:absolute;
+border:1px solid var(--cyan);
+border-radius:50%;
+inset:-15px;
+animation:spin 12s linear infinite;
+}
+.reactor:after{
+inset:-28px;
+border-style:dashed;
+animation-direction:reverse;
+}
+.core{
+width:42px;
+height:42px;
+background:#c8edff;
+border-radius:50%;
+box-shadow:0 0 30px 12px #168cff;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{filter:brightness(1.6)}}
 .holo{
- min-height:350px;display:grid;place-items:center;position:relative;
- overflow:hidden;background:radial-gradient(ellipse,#0a47704a,transparent 65%);
- border:1px solid var(--line);border-radius:12px
+height:350px;
+display:grid;
+place-items:center;
+position:relative;
+overflow:hidden;
+background:radial-gradient(ellipse,#102e49,#030812 70%);
+border:1px solid #1b4263;
+border-radius:9px;
 }
-.avatar{font-size:100px;color:var(--accent);text-shadow:0 0 25px var(--glow);animation:float 3s ease-in-out infinite}
-.ring{position:absolute;width:220px;height:220px;border:2px solid var(--accent);border-radius:50%;transform:rotateX(68deg);box-shadow:0 0 22px var(--glow)}
-.ring.r2{width:300px;height:300px;border-style:dashed;transform:rotateX(68deg) rotateZ(30deg)}
+.holoRing{
+position:absolute;
+width:210px;
+height:210px;
+border:1px solid var(--cyan);
+border-radius:50%;
+transform:rotateX(65deg);
+box-shadow:0 0 25px #168cff55;
+}
+.holoRing.two{
+width:300px;
+height:300px;
+border-style:dashed;
+transform:rotateX(65deg) rotateZ(30deg);
+}
+.avatar{
+font-size:95px;
+color:var(--cyan);
+text-shadow:0 0 30px var(--blue);
+animation:float 3s infinite ease-in-out;
+}
 @keyframes float{50%{transform:translateY(-12px)}}
-.listitem{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;border-bottom:1px solid #173246}
+.camera{
+min-height:270px;
+display:grid;
+place-items:center;
+background:#01040a;
+border:1px solid var(--line);
+border-radius:8px;
+overflow:hidden;
+}
+.camera video{
+width:100%;
+max-height:450px;
+object-fit:cover;
+}
+#jarvisLab{
+height:430px;
+width:100%;
+position:relative;
+overflow:hidden;
+background:radial-gradient(ellipse,#102a42,#02050b 75%);
+border:1px solid #245078;
+border-radius:9px;
+touch-action:none;
+}
+#jarvisLab canvas{display:block}
+#partsList{
+display:grid;
+gap:8px;
+margin-top:12px;
+}
+.part{
+width:100%;
+text-align:left;
+padding:12px;
+}
+.part small{
+display:block;
+margin-top:5px;
+color:var(--muted);
+}
+.listitem{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+padding:11px 0;
+border-bottom:1px solid var(--line);
+font-size:12px;
+}
 .listitem span{overflow-wrap:anywhere}
+.notice{
+padding:12px;
+background:#181b22;
+border:1px solid #39495c;
+border-radius:7px;
+color:#aebfd1;
+font-size:11px;
+line-height:1.6;
+}
 .hide{display:none!important}
+footer{
+text-align:center;
+padding:30px;
+color:#53677e;
+font-size:9px;
+}
 .mobilebar{display:none}
-.themechips{display:flex;gap:8px;flex-wrap:wrap}
-.swatch{width:30px;height:30px;border-radius:50%;border:2px solid #ffffff55;cursor:pointer}
-.notice{padding:12px;border:1px solid #6b5321;background:#241d0d;color:#f5d995;border-radius:8px;font-size:11px;line-height:1.5}
-footer{text-align:center;color:#52778a;font-size:9px;padding:30px}
 @media(max-width:850px){
- .shell{grid-template-columns:1fr}
- aside{display:none}
- main{padding:20px 14px 90px}
- .mobilebar{
-  display:flex;position:fixed;bottom:0;left:0;right:0;z-index:20;
-  overflow-x:auto;gap:5px;padding:8px;background:#030a12f5;
-  border-top:1px solid var(--line)
- }
- .mobilebar button{flex:0 0 auto;padding:10px 12px}
- .span8,.span7,.span6,.span5,.span4{grid-column:span 12}
- .topright .version{display:none}
- header{padding:0 14px}
- .brand{font-size:16px}
+.layout{grid-template-columns:1fr}
+aside{display:none}
+main{padding:20px 13px 90px}
+.s4,.s5,.s6,.s7,.s8{grid-column:span 12}
+.mobilebar{
+display:flex;
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+z-index:20;
+overflow-x:auto;
+gap:5px;
+padding:8px;
+background:#03070df5;
+border-top:1px solid var(--line);
+}
+.mobilebar button{flex:0 0 auto}
+header{padding:0 14px}
 }
 </style>
 </head>
+
 <body>
 <header>
- <div class="brand">J.A.R.V.I.S.<small>STARK COMMAND INTERFACE</small></div>
- <div class="topright">
-  <span class="online">● SYSTEM ONLINE</span>
-  <span class="version">PERSONAL OPERATIONS // 4.0</span>
-  <button onclick="showPage('settings')">⚙</button>
- </div>
+<div class="brand">J.A.R.V.I.S.<small>ADVANCED COMMAND SYSTEM</small></div>
+<div class="status">● SYSTEM ONLINE</div>
 </header>
 
-<div class="shell">
+<div class="layout">
 <aside>
 <div class="nav">
- <div class="navlabel">COMMAND</div>
- <button class="active" data-page="dashboard" onclick="showPage('dashboard')"><span class="ico">⌂</span>Overview</button>
- <button data-page="assistant" onclick="showPage('assistant')"><span class="ico">◉</span>AI Assistant</button>
- <button data-page="avatar" onclick="showPage('avatar')"><span class="ico">◇</span>Live Avatar</button>
- <button data-page="apps" onclick="showPage('apps')"><span class="ico">▦</span>App Universe</button>
- <div class="navlabel">TOOLS</div>
- <button data-page="games" onclick="showPage('games')"><span class="ico">△</span>Game Deck</button>
- <button data-page="vision" onclick="showPage('vision')"><span class="ico">◉</span>Camera Vision</button>
- <button data-page="hologram" onclick="showPage('hologram')"><span class="ico">⬡</span>Holographic Lab</button>
- <button data-page="tasks" onclick="showPage('tasks')"><span class="ico">⌘</span>Tasks & Missions</button>
- <button data-page="memory" onclick="showPage('memory')"><span class="ico">▤</span>Memory Core</button>
- <div class="navlabel">CONTROL</div>
- <button data-page="settings" onclick="showPage('settings')"><span class="ico">⚙</span>Settings</button>
+<div class="navlabel">MAIN SYSTEM</div>
+<button class="active" data-page="dashboard" onclick="showPage('dashboard')"><span>⌂</span>Dashboard</button>
+<button data-page="assistant" onclick="showPage('assistant')"><span>◉</span>AI Assistant</button>
+<button data-page="avatar" onclick="showPage('avatar')"><span>◇</span>Live Avatar</button>
+<button data-page="apps" onclick="showPage('apps')"><span>▦</span>App Universe</button>
+<div class="navlabel">SYSTEM TOOLS</div>
+<button data-page="games" onclick="showPage('games')"><span>△</span>Game Deck</button>
+<button data-page="vision" onclick="showPage('vision')"><span>◎</span>Camera Vision</button>
+<button data-page="hologram" onclick="showPage('hologram')"><span>⬡</span>Holographic Lab</button>
+<button data-page="tasks" onclick="showPage('tasks')"><span>⌘</span>Tasks & Missions</button>
+<button data-page="memory" onclick="showPage('memory')"><span>▤</span>Memory Core</button>
+<div class="navlabel">CONFIGURATION</div>
+<button data-page="settings" onclick="showPage('settings')"><span>⚙</span>Settings</button>
 </div>
 </aside>
 
 <main>
+
 <section class="page active" id="dashboard">
- <div class="eyebrow">STARK INDUSTRIES // PERSONAL SYSTEM</div>
- <div class="heading">COMMAND CENTER</div>
- <p class="sub">Your digital world, organized in one place. What are we doing today?</p>
- <div class="grid">
-  <div class="panel span4">
-   <h2>ARC REACTOR</h2>
-   <div class="reactorbox"><div class="reactor"><div class="core"></div></div></div>
-   <p class="muted" style="text-align:center">INTERFACE CORE // ACTIVE</p>
-  </div>
-  <div class="panel span4">
-   <h2>JARVIS STATUS</h2>
-   <div class="big">STANDING BY</div>
-   <div class="statrow"><span>Voice interface</span><strong>Browser supported</strong></div>
-   <div class="statrow"><span>AI connection</span><strong id="aiState">Not connected</strong></div>
-   <div class="statrow"><span>Camera</span><strong id="camState">Standby</strong></div>
-   <div class="actions"><button class="primary" onclick="showPage('assistant')">TALK TO JARVIS</button></div>
-  </div>
-  <div class="panel span4">
-   <h2>QUICK COMMANDS</h2>
-   <input id="quickCommand" placeholder="Try: open GeoGuessr" onkeydown="if(event.key==='Enter')runCommand()">
-   <div class="actions"><button class="primary" onclick="runCommand()">EXECUTE</button><button onclick="showPage('games')">GAME DECK</button></div>
-   <p class="muted">Launch supported websites from your command center.</p>
-  </div>
-  <div class="panel span7">
-   <h2>APP SHORTCUTS</h2>
-   <div class="tiles">
-    <a class="tile" href="https://www.youtube.com" target="_blank" rel="noopener"><b>▶</b><span>YouTube</span></a>
-    <a class="tile" href="https://discord.com/app" target="_blank" rel="noopener"><b>◉</b><span>Discord</span></a>
-    <a class="tile" href="https://open.spotify.com" target="_blank" rel="noopener"><b>♫</b><span>Spotify</span></a>
-    <a class="tile" href="https://www.google.com" target="_blank" rel="noopener"><b>◎</b><span>Google</span></a>
-    <a class="tile" href="https://github.com" target="_blank" rel="noopener"><b>⌘</b><span>GitHub</span></a>
-    <a class="tile" href="https://www.roblox.com" target="_blank" rel="noopener"><b>◇</b><span>Roblox</span></a>
-   </div>
-  </div>
-  <div class="panel span5">
-   <h2>MISSION SNAPSHOT</h2>
-   <div class="statrow"><span>Open tasks</span><strong id="taskCount">0</strong></div>
-   <div class="statrow"><span>Saved memories</span><strong id="memoryCount">0</strong></div>
-   <div class="statrow"><span>Custom apps</span><strong id="appCount">0</strong></div>
-   <div class="actions"><button onclick="showPage('tasks')">MISSIONS</button><button onclick="showPage('memory')">MEMORY CORE</button></div>
-  </div>
- </div>
+<div class="eyebrow">STARK INDUSTRIES // PRIVATE NETWORK</div>
+<div class="heading">COMMAND CENTER</div>
+<p class="sub">All systems connected to one interface.</p>
+<div class="grid">
+<div class="panel s4">
+<h2>ARC REACTOR CORE</h2>
+<div class="reactorbox"><div class="reactor"><div class="core"></div></div></div>
+<p class="muted" style="text-align:center">POWER SYSTEM ACTIVE</p>
+</div>
+<div class="panel s4">
+<h2>SYSTEM STATUS</h2>
+<div class="big">STANDING BY</div>
+<div class="stat"><span>AI connection</span><strong id="aiState">Checking</strong></div>
+<div class="stat"><span>Camera</span><strong id="camState">Standby</strong></div>
+<div class="stat"><span>Hologram</span><strong>Available</strong></div>
+<div class="stat"><span>Interface</span><strong>Online</strong></div>
+</div>
+<div class="panel s4">
+<h2>QUICK COMMAND</h2>
+<input id="quickCommand" placeholder="Enter a command">
+<div class="actions">
+<button class="primary" onclick="runCommand()">EXECUTE</button>
+<button onclick="showPage('assistant')">ASK JARVIS</button>
+</div>
+<p class="muted">Try opening YouTube, Discord or Roblox.</p>
+</div>
+<div class="panel s7">
+<h2>FREQUENT APPLICATIONS</h2>
+<div class="tiles">
+<a class="tile" href="https://www.youtube.com" target="_blank"><b>▶</b><span>YouTube</span></a>
+<a class="tile" href="https://discord.com/app" target="_blank"><b>◉</b><span>Discord</span></a>
+<a class="tile" href="https://open.spotify.com" target="_blank"><b>♫</b><span>Spotify</span></a>
+<a class="tile" href="https://github.com" target="_blank"><b>⌘</b><span>GitHub</span></a>
+<a class="tile" href="https://www.roblox.com" target="_blank"><b>◇</b><span>Roblox</span></a>
+<a class="tile" href="https://www.google.com" target="_blank"><b>◎</b><span>Google</span></a>
+</div>
+</div>
+<div class="panel s5">
+<h2>MISSION OVERVIEW</h2>
+<div class="stat"><span>Active tasks</span><strong id="taskCount">0</strong></div>
+<div class="stat"><span>Saved memories</span><strong id="memoryCount">0</strong></div>
+<div class="stat"><span>Custom applications</span><strong id="appCount">0</strong></div>
+<div class="actions"><button onclick="showPage('tasks')">MISSIONS</button><button onclick="showPage('memory')">MEMORY</button></div>
+</div>
+</div>
 </section>
 
 <section class="page" id="assistant">
- <div class="eyebrow">NATURAL LANGUAGE INTERFACE</div>
- <div class="heading">AI ASSISTANT</div>
- <p class="sub">Talk or type. Spoken replies are available in supported browsers.</p>
- <div class="panel">
-  <div class="chatlog" id="chatlog"><div class="msg">J.A.R.V.I.S.: Interface online. Secure AI connection ready to initialize.</div></div>
-  <div class="actions">
-   <input id="chatInput" placeholder="Ask JARVIS anything..." onkeydown="if(event.key==='Enter')sendMessage()">
-   <button class="primary" onclick="sendMessage()">SEND</button>
-  </div>
-  <div class="actions"><button onclick="startListening()">VOICE INPUT</button><button onclick="stopSpeaking()">STOP VOICE</button></div>
-  <p class="muted">Your AI requests are sent securely through your Vercel backend. Your API key stays on the server.</p>
- </div>
+<div class="eyebrow">ARTIFICIAL INTELLIGENCE</div>
+<div class="heading">JARVIS ASSISTANT</div>
+<p class="sub">Your personal AI interface.</p>
+<div class="panel">
+<div class="chatlog" id="chatlog">
+<div class="msg">J.A.R.V.I.S.: Systems initialized. How can I assist?</div>
+</div>
+<div class="actions">
+<input id="chatInput" placeholder="Ask JARVIS anything..." onkeydown="if(event.key==='Enter')sendMessage()">
+<button class="primary" onclick="sendMessage()">SEND</button>
+</div>
+<div class="actions">
+<button onclick="startListening()">VOICE INPUT</button>
+<button onclick="stopSpeaking()">STOP SPEAKING</button>
+</div>
+</div>
 </section>
 
 <section class="page" id="avatar">
- <div class="eyebrow">REALTIME PRESENCE</div>
- <div class="heading">LIVE AVATAR</div>
- <div class="grid">
-  <div class="panel span7">
-   <div class="holo"><div class="ring"></div><div class="ring r2"></div><div class="avatar">◉</div></div>
-   <p class="muted" style="text-align:center">JARVIS AVATAR // HOLOGRAPHIC MODE</p>
-  </div>
-  <div class="panel span5">
-   <h2>AVATAR CONTROLS</h2>
-   <p class="sub">A live talking avatar can be added with a realtime voice and animation service. This is the visual shell, not a real video call yet.</p>
-   <button onclick="showPage('assistant')">OPEN VOICE CHAT</button>
-   <button onclick="showPage('hologram')">OPEN HOLOGRAM LAB</button>
-   <div class="notice" style="margin-top:15px">A FaceTime-like experience needs a realtime voice connection, animated avatar renderer, and backend session. Camera and microphone require permission.</div>
-  </div>
- </div>
+<div class="eyebrow">AVATAR SYSTEM</div>
+<div class="heading">LIVE AVATAR</div>
+<div class="grid">
+<div class="panel s7">
+<div class="holo">
+<div class="holoRing"></div>
+<div class="holoRing two"></div>
+<div class="avatar">◉</div>
+</div>
+</div>
+<div class="panel s5">
+<h2>AVATAR CONTROL</h2>
+<p class="sub">Visual interface preview. A fully animated talking avatar requires a separate realtime voice and avatar service.</p>
+<button onclick="showPage('assistant')">OPEN AI ASSISTANT</button>
+</div>
+</div>
 </section>
 
 <section class="page" id="apps">
- <div class="eyebrow">CONNECTED DIGITAL ENVIRONMENT</div>
- <div class="heading">APP UNIVERSE</div>
- <div class="panel">
-  <div class="tiles" id="appTiles">
-   <a class="tile" href="https://www.youtube.com" target="_blank" rel="noopener"><b>▶</b><span>YouTube</span></a>
-   <a class="tile" href="https://discord.com/app" target="_blank" rel="noopener"><b>◉</b><span>Discord</span></a>
-   <a class="tile" href="https://open.spotify.com" target="_blank" rel="noopener"><b>♫</b><span>Spotify</span></a>
-   <a class="tile" href="https://www.google.com" target="_blank" rel="noopener"><b>◎</b><span>Google</span></a>
-   <a class="tile" href="https://mail.google.com" target="_blank" rel="noopener"><b>✉</b><span>Gmail</span></a>
-   <a class="tile" href="https://calendar.google.com" target="_blank" rel="noopener"><b>▦</b><span>Calendar</span></a>
-   <a class="tile" href="https://github.com" target="_blank" rel="noopener"><b>⌘</b><span>GitHub</span></a>
-   <a class="tile" href="https://www.roblox.com" target="_blank" rel="noopener"><b>◇</b><span>Roblox</span></a>
-   <a class="tile" href="https://www.playstation.com" target="_blank" rel="noopener"><b>△</b><span>PlayStation</span></a>
-   <a class="tile" href="https://www.twitch.tv" target="_blank" rel="noopener"><b>▣</b><span>Twitch</span></a>
-   <a class="tile" href="https://www.reddit.com" target="_blank" rel="noopener"><b>◉</b><span>Reddit</span></a>
-   <a class="tile" href="https://drive.google.com" target="_blank" rel="noopener"><b>▤</b><span>Drive</span></a>
-  </div>
- </div>
- <div class="panel" style="margin-top:15px">
-  <h2>ADD YOUR OWN APP</h2>
-  <input id="appName" placeholder="App name">
-  <input id="appUrl" placeholder="https://website.com">
-  <button class="primary" onclick="addApp()">ADD APP</button>
-  <div id="customApps" class="tiles" style="margin-top:12px"></div>
- </div>
+<div class="eyebrow">APPLICATION MANAGEMENT</div>
+<div class="heading">APP UNIVERSE</div>
+<div class="panel">
+<div class="tiles" id="appTiles">
+<a class="tile" href="https://www.youtube.com" target="_blank"><b>▶</b><span>YouTube</span></a>
+<a class="tile" href="https://discord.com/app" target="_blank"><b>◉</b><span>Discord</span></a>
+<a class="tile" href="https://open.spotify.com" target="_blank"><b>♫</b><span>Spotify</span></a>
+<a class="tile" href="https://www.google.com" target="_blank"><b>◎</b><span>Google</span></a>
+<a class="tile" href="https://github.com" target="_blank"><b>⌘</b><span>GitHub</span></a>
+<a class="tile" href="https://www.roblox.com" target="_blank"><b>◇</b><span>Roblox</span></a>
+<a class="tile" href="https://mail.google.com" target="_blank"><b>✉</b><span>Gmail</span></a>
+<a class="tile" href="https://drive.google.com" target="_blank"><b>▤</b><span>Drive</span></a>
+</div>
+</div>
+<div class="panel" style="margin-top:15px">
+<h2>ADD APPLICATION</h2>
+<input id="appName" placeholder="Application name">
+<input id="appUrl" placeholder="https://website.com">
+<button class="primary" onclick="addApp()">ADD APPLICATION</button>
+<div class="tiles" id="customApps" style="margin-top:12px"></div>
+</div>
 </section>
 
 <section class="page" id="games">
- <div class="eyebrow">ENTERTAINMENT CONTROL</div>
- <div class="heading">GAME DECK</div>
- <p class="sub">Launch a game or gaming website from your command center.</p>
- <div class="panel">
-  <div class="tiles">
-   <a class="tile" href="https://www.geoguessr.com" target="_blank" rel="noopener"><b>◎</b><span>GeoGuessr</span></a>
-   <a class="tile" href="https://www.roblox.com" target="_blank" rel="noopener"><b>◇</b><span>Roblox</span></a>
-   <a class="tile" href="https://store.steampowered.com" target="_blank" rel="noopener"><b>▣</b><span>Steam</span></a>
-   <a class="tile" href="https://www.chess.com" target="_blank" rel="noopener"><b>♟</b><span>Chess.com</span></a>
-   <a class="tile" href="https://www.coolmathgames.com" target="_blank" rel="noopener"><b>∑</b><span>Coolmath Games</span></a>
-  </div>
- </div>
- <div class="panel" style="margin-top:15px">
-  <h2>GAME COMMAND</h2>
-  <input id="gameCommand" placeholder="Type a game name e.g. GeoGuessr">
-  <button class="primary" onclick="launchGame()">LAUNCH GAME</button>
-  <p class="muted">This launcher opens supported websites. Playing autonomously or controlling your screen needs a separate computer-use agent and explicit permission.</p>
- </div>
+<div class="eyebrow">ENTERTAINMENT SYSTEM</div>
+<div class="heading">GAME DECK</div>
+<div class="panel">
+<div class="tiles">
+<a class="tile" href="https://www.roblox.com" target="_blank"><b>◇</b><span>Roblox</span></a>
+<a class="tile" href="https://store.steampowered.com" target="_blank"><b>▣</b><span>Steam</span></a>
+<a class="tile" href="https://www.geoguessr.com" target="_blank"><b>◎</b><span>GeoGuessr</span></a>
+<a class="tile" href="https://www.chess.com" target="_blank"><b>♟</b><span>Chess</span></a>
+<a class="tile" href="https://www.twitch.tv" target="_blank"><b>▣</b><span>Twitch</span></a>
+</div>
+</div>
+<div class="panel" style="margin-top:15px">
+<h2>GAME SEARCH</h2>
+<input id="gameCommand" placeholder="Enter game name">
+<button class="primary" onclick="launchGame()">LAUNCH</button>
+</div>
 </section>
 
 <section class="page" id="vision">
- <div class="eyebrow">OPTICAL INPUT</div>
- <div class="heading">CAMERA VISION</div>
- <div class="panel">
-  <div class="camera">
-   <span id="cameraMessage">CAMERA STANDBY</span>
-   <video id="camera" autoplay playsinline muted class="hide"></video>
-  </div>
-  <div class="actions">
-   <button class="primary" onclick="startCamera()">ACTIVATE CAMERA</button>
-   <button onclick="stopCamera()">TURN OFF</button>
-   <button onclick="analyzeCamera()">ANALYZE FRAME</button>
-  </div>
-  <p id="visionResult" class="muted">Camera analysis requires a connected vision backend. A frame is only sent after you press Analyze.</p>
- </div>
+<div class="eyebrow">OPTICAL RECOGNITION</div>
+<div class="heading">CAMERA VISION</div>
+<div class="panel">
+<div class="camera">
+<video id="camera" autoplay playsinline muted class="hide"></video>
+<span id="cameraMessage">CAMERA STANDBY</span>
+</div>
+<div class="actions">
+<button class="primary" onclick="startCamera()">ACTIVATE CAMERA</button>
+<button onclick="stopCamera()">DISCONNECT</button>
+<button onclick="analyzeCamera()">ANALYZE FRAME</button>
+</div>
+<p id="visionResult" class="muted">Activate your camera to begin.</p>
+</div>
 </section>
 
 <section class="page" id="hologram">
- <div class="eyebrow">SPATIAL INTERFACE</div>
- <div class="heading">HOLOGRAPHIC LAB</div>
- <div class="holo">
-  <div class="ring"></div><div class="ring r2"></div>
-  <div class="avatar" id="holoObject">⬡</div>
- </div>
- <div class="panel" style="margin-top:15px">
-  <h2>PROJECTION SETTINGS</h2>
-  <input id="holoText" placeholder="Set projection label">
-  <div class="actions">
-   <button onclick="updateHolo()">UPDATE LABEL</button>
-   <button onclick="cycleHolo()">CHANGE SYMBOL</button>
-  </div>
-  <p class="muted">Screen-based holographic effect. Physical projection needs compatible hardware.</p>
- </div>
+<div class="eyebrow">SPATIAL PROJECTION SYSTEM</div>
+<div class="heading">HOLOGRAPHIC LAB</div>
+<p class="sub">Upload an image and manipulate it inside the 3D projection environment.</p>
+<div id="jarvisLab"></div>
+<div class="panel" style="margin-top:15px">
+<h2>PROJECTION CONTROLS</h2>
+<div class="actions">
+<button class="primary" onclick="document.getElementById('holoFile').click()">UPLOAD IMAGE</button>
+<input type="file" id="holoFile" accept="image/*" hidden>
+<button onclick="setMode('rotate')">ROTATE</button>
+<button onclick="setMode('move')">MOVE</button>
+<button onclick="zoomHolo(1)">ZOOM IN</button>
+<button onclick="zoomHolo(-1)">ZOOM OUT</button>
+<button onclick="resetHolo()">RESET</button>
+<button onclick="toggleExpand()">EXPAND VIEW</button>
+</div>
+<p id="holoStatus" class="muted">Waiting for projection input.</p>
+</div>
+<div class="panel" style="margin-top:15px">
+<h2>COMPONENT INSPECTION</h2>
+<button class="primary" onclick="analyzeHologram()">IDENTIFY IMAGE COMPONENTS</button>
+<div id="partsList"></div>
+<p class="muted">Component identification requires the vision API endpoint to be installed and configured. An uploaded flat image can be moved and zoomed, but it does not automatically become a fully reconstructed 3D object.</p>
+</div>
 </section>
 
 <section class="page" id="tasks">
- <div class="eyebrow">PERSONAL OPERATIONS</div>
- <div class="heading">TASKS & MISSIONS</div>
- <div class="panel">
-  <input id="taskInput" placeholder="Add a mission or reminder">
-  <button class="primary" onclick="addTask()">ADD MISSION</button>
-  <div id="taskList"></div>
- </div>
+<div class="eyebrow">PERSONAL OPERATIONS</div>
+<div class="heading">TASKS & MISSIONS</div>
+<div class="panel">
+<input id="taskInput" placeholder="Enter a mission">
+<button class="primary" onclick="addTask()">ADD MISSION</button>
+<div id="taskList"></div>
+</div>
 </section>
 
 <section class="page" id="memory">
- <div class="eyebrow">PERSISTENT LOCAL NOTES</div>
- <div class="heading">MEMORY CORE</div>
- <div class="panel">
-  <textarea id="memoryInput" placeholder="Add a note for this browser..."></textarea>
-  <button class="primary" onclick="saveMemory()">SAVE MEMORY</button>
-  <div id="memoryList"></div>
-  <p class="muted">These notes stay in this browser on this device. They are not shared with an AI model yet.</p>
- </div>
+<div class="eyebrow">LOCAL DATA STORAGE</div>
+<div class="heading">MEMORY CORE</div>
+<div class="panel">
+<textarea id="memoryInput" placeholder="Enter a memory or note..."></textarea>
+<button class="primary" onclick="saveMemory()">SAVE MEMORY</button>
+<div id="memoryList"></div>
+<p class="muted">Stored locally in this browser on this device.</p>
+</div>
 </section>
 
 <section class="page" id="settings">
- <div class="eyebrow">PERSONALIZATION</div>
- <div class="heading">SYSTEM SETTINGS</div>
- <div class="grid">
-  <div class="panel span6">
-   <h2>INTERFACE THEME</h2>
-   <p class="sub">Choose the color of your command center.</p>
-   <div class="themechips">
-    <button class="swatch" style="background:#20d9ff" onclick="setTheme('#20d9ff','#087cff')"></button>
-    <button class="swatch" style="background:#ff6477" onclick="setTheme('#ff6477','#a51d38')"></button>
-    <button class="swatch" style="background:#b78aff" onclick="setTheme('#b78aff','#6738cf')"></button>
-    <button class="swatch" style="background:#4cffb0" onclick="setTheme('#4cffb0','#087d59')"></button>
-    <button class="swatch" style="background:#ffc45c" onclick="setTheme('#ffc45c','#a56b12')"></button>
-   </div>
-   <input id="customColor" type="color" value="#20d9ff">
-   <button onclick="customTheme()">USE CUSTOM COLOR</button>
-  </div>
-  <div class="panel span6">
-   <h2>CONNECTION STATUS</h2>
-   <div class="statrow"><span>AI backend</span><strong id="settingsAiState">Connected when tested</strong></div>
-   <div class="statrow"><span>Vision backend</span><strong>Not connected</strong></div>
-   <div class="statrow"><span>Discord integration</span><strong>Not connected</strong></div>
-   <div class="statrow"><span>Computer control</span><strong>Not connected</strong></div>
-  </div>
-  <div class="panel span12">
-   <h2>SECURITY</h2>
-   <div class="notice">Never put API keys, Discord bot tokens, passwords, or private credentials in this website's source code. Real integrations must use a secure backend and permission-based sign-in.</div>
-  </div>
- </div>
+<div class="eyebrow">SYSTEM CONFIGURATION</div>
+<div class="heading">SETTINGS</div>
+<div class="grid">
+<div class="panel s6">
+<h2>INTERFACE ACCENT</h2>
+<input type="color" id="customColor" value="#168cff">
+<button onclick="customTheme()">APPLY COLOR</button>
+</div>
+<div class="panel s6">
+<h2>CONNECTIONS</h2>
+<div class="stat"><span>Chat backend</span><strong id="settingsAiState">Not tested</strong></div>
+<div class="stat"><span>Vision backend</span><strong>Needs configuration</strong></div>
+<div class="stat"><span>Discord integration</span><strong>Not connected</strong></div>
+<div class="stat"><span>Computer control</span><strong>Not connected</strong></div>
+</div>
+<div class="panel s12">
+<h2>SECURITY</h2>
+<div class="notice">Keep API keys and private tokens on the server. Never paste secret keys into the public website code.</div>
+</div>
+</div>
 </section>
 
-<footer>J.A.R.V.I.S. // STARK COMMAND 4.0 // URFAVLABS</footer>
+<footer>J.A.R.V.I.S. // ADVANCED COMMAND // URFAVLABS</footer>
 </main>
 </div>
 
 <div class="mobilebar">
- <button onclick="showPage('dashboard')">⌂ Home</button>
- <button onclick="showPage('assistant')">◉ AI</button>
- <button onclick="showPage('apps')">▦ Apps</button>
- <button onclick="showPage('games')">△ Games</button>
- <button onclick="showPage('tasks')">⌘ Tasks</button>
- <button onclick="showPage('settings')">⚙</button>
+<button onclick="showPage('dashboard')">HOME</button>
+<button onclick="showPage('assistant')">AI</button>
+<button onclick="showPage('apps')">APPS</button>
+<button onclick="showPage('hologram')">HOLOGRAM</button>
+<button onclick="showPage('tasks')">TASKS</button>
+<button onclick="showPage('settings')">SETTINGS</button>
 </div>
 
 <script>
-let stream=null,recognition=null,holoIndex=0;
-
 const API_URL='https://jarvis-assistant-ten-azure.vercel.app/api/chat';
-
-const destinations={
- youtube:'https://www.youtube.com',
- discord:'https://discord.com/app',
- spotify:'https://open.spotify.com',
- google:'https://www.google.com',
- gmail:'https://mail.google.com',
- calendar:'https://calendar.google.com',
- github:'https://github.com',
- roblox:'https://www.roblox.com',
- playstation:'https://www.playstation.com',
- twitch:'https://www.twitch.tv',
- reddit:'https://www.reddit.com',
- drive:'https://drive.google.com',
- geoguessr:'https://www.geoguessr.com',
- steam:'https://store.steampowered.com',
- chess:'https://www.chess.com'
-};
+let stream=null;
+let recognition=null;
+let holoImage=null;
+let holoMode='rotate';
+let holoScale=1;
+let holoX=0;
+let holoY=0;
+let holoRotation=0;
+let dragging=false;
+let lastX=0;
+let lastY=0;
 
 function showPage(id){
- document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
- document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
- window.scrollTo({top:0,behavior:'smooth'});
-}
-
-function launch(url){window.open(url,'_blank','noopener,noreferrer')}
-
-function runCommand(){
- const v=document.getElementById('quickCommand').value.trim().toLowerCase();
- if(!v)return;
- const key=Object.keys(destinations).find(k=>v.includes(k));
- if(key)launch(destinations[key]);
- else{
-  showPage('assistant');
-  document.getElementById('chatInput').value=document.getElementById('quickCommand').value;
- }
-}
-
-function launchGame(){
- const v=document.getElementById('gameCommand').value.trim().toLowerCase();
- const key=Object.keys(destinations).find(k=>v.includes(k));
- if(key)launch(destinations[key]);
- else alert('That game is not in the launcher yet. Add it in App Universe.');
-}
-
-function addApp(){
- const name=document.getElementById('appName').value.trim();
- const url=document.getElementById('appUrl').value.trim();
- if(!name||!/^https:\/\//i.test(url)){
-  alert('Enter a name and a valid https:// address.');
-  return;
- }
- const a=document.createElement('a');
- a.className='tile';a.href=url;a.target='_blank';a.rel='noopener noreferrer';
- const b=document.createElement('b');b.textContent='✧';
- const s=document.createElement('span');s.textContent=name;
- a.append(b,s);document.getElementById('customApps').append(a);
- const saved=JSON.parse(localStorage.getItem('jApps')||'[]');
- saved.push({name,url});
- localStorage.setItem('jApps',JSON.stringify(saved));
- document.getElementById('appName').value='';
- document.getElementById('appUrl').value='';
- counts();
-}
-
-function restoreApps(){
- JSON.parse(localStorage.getItem('jApps')||'[]').forEach(x=>{
-  const a=document.createElement('a');
-  a.className='tile';a.href=x.url;a.target='_blank';a.rel='noopener noreferrer';
-  const b=document.createElement('b');b.textContent='✧';
-  const s=document.createElement('span');s.textContent=x.name;
-  a.append(b,s);document.getElementById('customApps').append(a);
- });
+document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
+document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+window.scrollTo({top:0,behavior:'smooth'});
+if(id==='hologram')resizeHolo();
 }
 
 function addChat(who,msg){
- const d=document.createElement('div');
- d.className='msg'+(who==='YOU'?' user':'');
- d.textContent=who+': '+msg;
- const log=document.getElementById('chatlog');
- log.append(d);log.scrollTop=log.scrollHeight;
+const d=document.createElement('div');
+d.className='msg'+(who==='YOU'?' user':'');
+d.textContent=who+': '+msg;
+const log=document.getElementById('chatlog');
+log.append(d);
+log.scrollTop=log.scrollHeight;
 }
 
 function speak(t){
- if(!('speechSynthesis'in window))return;
- speechSynthesis.cancel();
- const u=new SpeechSynthesisUtterance(t);
- u.rate=1;speechSynthesis.speak(u);
+if(!('speechSynthesis' in window))return;
+speechSynthesis.cancel();
+const u=new SpeechSynthesisUtterance(t);
+u.rate=1;
+speechSynthesis.speak(u);
 }
 
 function stopSpeaking(){
- if('speechSynthesis'in window)speechSynthesis.cancel();
+if('speechSynthesis' in window)speechSynthesis.cancel();
 }
 
 async function sendMessage(){
- const input=document.getElementById('chatInput');
- const message=input.value.trim();
-
- if(!message)return;
-
- input.value='';
- addChat('YOU',message);
-
- const status=document.getElementById('aiState');
- const settingsStatus=document.getElementById('settingsAiState');
-
- if(status)status.textContent='Connecting...';
- if(settingsStatus)settingsStatus.textContent='Connecting...';
-
- try{
-  const response=await fetch(API_URL,{
-   method:'POST',
-   headers:{'Content-Type':'application/json'},
-   body:JSON.stringify({message})
-  });
-
-  const data=await response.json();
-
-  if(!response.ok){
-   throw new Error(data.error||'AI connection failed.');
-  }
-
-  const reply=data.reply||'No response received.';
-
-  if(status)status.textContent='Connected';
-  if(settingsStatus)settingsStatus.textContent='Connected';
-
-  addChat('J.A.R.V.I.S.',reply);
-  speak(reply);
-
- }catch(error){
-  if(status)status.textContent='Connection error';
-  if(settingsStatus)settingsStatus.textContent='Connection error';
-
-  addChat(
-   'J.A.R.V.I.S.',
-   'I encountered a connection error. '+error.message
-  );
- }
+const input=document.getElementById('chatInput');
+const message=input.value.trim();
+if(!message)return;
+input.value='';
+addChat('YOU',message);
+document.getElementById('aiState').textContent='Connecting';
+try{
+const r=await fetch(API_URL,{
+method:'POST',
+headers:{'Content-Type':'application/json'},
+body:JSON.stringify({message})
+});
+const d=await r.json();
+if(!r.ok)throw new Error(d.error||'Request failed');
+const reply=d.reply||'No response received';
+addChat('J.A.R.V.I.S.',reply);
+speak(reply);
+document.getElementById('aiState').textContent='Connected';
+document.getElementById('settingsAiState').textContent='Connected';
+}catch(e){
+addChat('J.A.R.V.I.S.','Connection error: '+e.message);
+document.getElementById('aiState').textContent='Connection error';
+document.getElementById('settingsAiState').textContent='Connection error';
+}
 }
 
 function startListening(){
- const S=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!S){
-  alert('Voice recognition is not supported in this browser.');
-  return;
- }
- recognition=new S();
- recognition.lang='en-US';
- recognition.onresult=e=>{
-  document.getElementById('chatInput').value=e.results[0][0].transcript;
-  sendMessage();
- };
- recognition.start();
+const S=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!S){alert('Voice recognition is not supported in this browser.');return;}
+recognition=new S();
+recognition.lang='en-US';
+recognition.onresult=e=>{
+document.getElementById('chatInput').value=e.results[0][0].transcript;
+sendMessage();
+};
+recognition.start();
 }
 
-async function startCamera(){
- try{
-  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});
-  const v=document.getElementById('camera');
-  v.srcObject=stream;v.classList.remove('hide');
-  document.getElementById('cameraMessage').classList.add('hide');
-  document.getElementById('camState').textContent='ACTIVE';
- }catch(e){
-  alert('Camera permission was denied or unavailable.');
- }
+const destinations={
+youtube:'https://youtube.com',
+discord:'https://discord.com/app',
+spotify:'https://open.spotify.com',
+google:'https://google.com',
+github:'https://github.com',
+roblox:'https://roblox.com',
+geoguessr:'https://geoguessr.com',
+steam:'https://store.steampowered.com',
+chess:'https://chess.com',
+twitch:'https://twitch.tv'
+};
+
+function runCommand(){
+const v=document.getElementById('quickCommand').value.toLowerCase();
+const key=Object.keys(destinations).find(k=>v.includes(k));
+if(key)window.open(destinations[key],'_blank','noopener');
+else{
+showPage('assistant');
+document.getElementById('chatInput').value=v;
+}
 }
 
-function stopCamera(){
- if(stream)stream.getTracks().forEach(t=>t.stop());
- stream=null;
- document.getElementById('camera').classList.add('hide');
- document.getElementById('cameraMessage').classList.remove('hide');
- document.getElementById('camState').textContent='Standby';
+function launchGame(){
+const v=document.getElementById('gameCommand').value.toLowerCase();
+const key=Object.keys(destinations).find(k=>v.includes(k));
+if(key)window.open(destinations[key],'_blank','noopener');
+else alert('Game not found in launcher.');
 }
 
-async function analyzeCamera(){
- if(!stream){
-  alert('Activate camera first.');
-  return;
- }
-
- const v=document.getElementById('camera');
- const c=document.createElement('canvas');
- c.width=v.videoWidth;c.height=v.videoHeight;
- c.getContext('2d').drawImage(v,0,0);
-
- document.getElementById('visionResult').textContent='Analyzing...';
-
- try{
-  const r=await fetch('https://jarvis-assistant-ten-azure.vercel.app/api/vision',{
-   method:'POST',
-   headers:{'Content-Type':'application/json'},
-   body:JSON.stringify({image:c.toDataURL('image/jpeg',.75)})
-  });
-
-  if(!r.ok)throw new Error('Vision backend is not configured.');
-
-  const d=await r.json();
-  document.getElementById('visionResult').textContent=d.description||'No description returned.';
-  speak(d.description||'Analysis complete.');
-
- }catch(e){
-  document.getElementById('visionResult').textContent='Vision backend is not connected yet.';
- }
+function addApp(){
+const name=document.getElementById('appName').value.trim();
+const url=document.getElementById('appUrl').value.trim();
+if(!name||!/^https:\/\//i.test(url)){
+alert('Enter an app name and HTTPS address.');
+return;
+}
+const apps=JSON.parse(localStorage.getItem('jApps')||'[]');
+apps.push({name,url});
+localStorage.setItem('jApps',JSON.stringify(apps));
+document.getElementById('appName').value='';
+document.getElementById('appUrl').value='';
+renderApps();
 }
 
-function updateHolo(){
- const t=document.getElementById('holoText').value.trim();
- if(t)document.getElementById('holoObject').textContent=t.slice(0,14);
-}
-
-function cycleHolo(){
- const a=['⬡','◈','◎','◇','✧','△'];
- holoIndex=(holoIndex+1)%a.length;
- document.getElementById('holoObject').textContent=a[holoIndex];
-}
-
-function saveMemory(){
- const v=document.getElementById('memoryInput').value.trim();
- if(!v)return;
- const a=JSON.parse(localStorage.getItem('jMemory')||'[]');
- a.push(v);
- localStorage.setItem('jMemory',JSON.stringify(a));
- document.getElementById('memoryInput').value='';
- renderMemory();
-}
-
-function renderMemory(){
- const a=JSON.parse(localStorage.getItem('jMemory')||'[]');
- const el=document.getElementById('memoryList');
- el.innerHTML='';
-
- a.forEach((v,i)=>{
-  const d=document.createElement('div');
-  d.className='listitem';
-
-  const s=document.createElement('span');
-  s.textContent=v;
-
-  const b=document.createElement('button');
-  b.textContent='DELETE';
-
-  b.onclick=()=>{
-   a.splice(i,1);
-   localStorage.setItem('jMemory',JSON.stringify(a));
-   renderMemory();
-  };
-
-  d.append(s,b);
-  el.append(d);
- });
-
- counts();
+function renderApps(){
+const el=document.getElementById('customApps');
+el.innerHTML='';
+const apps=JSON.parse(localStorage.getItem('jApps')||'[]');
+apps.forEach(a=>{
+const link=document.createElement('a');
+link.className='tile';
+link.href=a.url;
+link.target='_blank';
+link.rel='noopener';
+const b=document.createElement('b');
+b.textContent='✧';
+const s=document.createElement('span');
+s.textContent=a.name;
+link.append(b,s);
+el.append(link);
+});
+counts();
 }
 
 function addTask(){
- const v=document.getElementById('taskInput').value.trim();
- if(!v)return;
-
- const a=JSON.parse(localStorage.getItem('jTasks')||'[]');
- a.push(v);
- localStorage.setItem('jTasks',JSON.stringify(a));
-
- document.getElementById('taskInput').value='';
- renderTasks();
+const v=document.getElementById('taskInput').value.trim();
+if(!v)return;
+const a=JSON.parse(localStorage.getItem('jTasks')||'[]');
+a.push(v);
+localStorage.setItem('jTasks',JSON.stringify(a));
+document.getElementById('taskInput').value='';
+renderTasks();
 }
 
 function renderTasks(){
- const a=JSON.parse(localStorage.getItem('jTasks')||'[]');
- const el=document.getElementById('taskList');
- el.innerHTML='';
+const a=JSON.parse(localStorage.getItem('jTasks')||'[]');
+const el=document.getElementById('taskList');
+el.innerHTML='';
+a.forEach((v,i)=>{
+const d=document.createElement('div');
+d.className='listitem';
+const s=document.createElement('span');
+s.textContent=v;
+const b=document.createElement('button');
+b.textContent='COMPLETE';
+b.onclick=()=>{
+a.splice(i,1);
+localStorage.setItem('jTasks',JSON.stringify(a));
+renderTasks();
+};
+d.append(s,b);
+el.append(d);
+});
+counts();
+}
 
- a.forEach((v,i)=>{
-  const d=document.createElement('div');
-  d.className='listitem';
+function saveMemory(){
+const v=document.getElementById('memoryInput').value.trim();
+if(!v)return;
+const a=JSON.parse(localStorage.getItem('jMemory')||'[]');
+a.push(v);
+localStorage.setItem('jMemory',JSON.stringify(a));
+document.getElementById('memoryInput').value='';
+renderMemory();
+}
 
-  const s=document.createElement('span');
-  s.textContent=v;
-
-  const b=document.createElement('button');
-  b.textContent='DONE';
-
-  b.onclick=()=>{
-   a.splice(i,1);
-   localStorage.setItem('jTasks',JSON.stringify(a));
-   renderTasks();
-  };
-
-  d.append(s,b);
-  el.append(d);
- });
-
- counts();
+function renderMemory(){
+const a=JSON.parse(localStorage.getItem('jMemory')||'[]');
+const el=document.getElementById('memoryList');
+el.innerHTML='';
+a.forEach((v,i)=>{
+const d=document.createElement('div');
+d.className='listitem';
+const s=document.createElement('span');
+s.textContent=v;
+const b=document.createElement('button');
+b.textContent='DELETE';
+b.onclick=()=>{
+a.splice(i,1);
+localStorage.setItem('jMemory',JSON.stringify(a));
+renderMemory();
+};
+d.append(s,b);
+el.append(d);
+});
+counts();
 }
 
 function counts(){
- document.getElementById('taskCount').textContent=JSON.parse(localStorage.getItem('jTasks')||'[]').length;
- document.getElementById('memoryCount').textContent=JSON.parse(localStorage.getItem('jMemory')||'[]').length;
- document.getElementById('appCount').textContent=JSON.parse(localStorage.getItem('jApps')||'[]').length;
+document.getElementById('taskCount').textContent=JSON.parse(localStorage.getItem('jTasks')||'[]').length;
+document.getElementById('memoryCount').textContent=JSON.parse(localStorage.getItem('jMemory')||'[]').length;
+document.getElementById('appCount').textContent=JSON.parse(localStorage.getItem('jApps')||'[]').length;
 }
 
-function setTheme(a,g){
- document.documentElement.style.setProperty('--accent',a);
- document.documentElement.style.setProperty('--glow',g);
- localStorage.setItem('jTheme',JSON.stringify([a,g]));
+async function startCamera(){
+try{
+stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});
+const v=document.getElementById('camera');
+v.srcObject=stream;
+v.classList.remove('hide');
+document.getElementById('cameraMessage').classList.add('hide');
+document.getElementById('camState').textContent='ACTIVE';
+}catch(e){alert('Camera permission unavailable.');}
 }
 
-function customTheme(){
- const c=document.getElementById('customColor').value;
- setTheme(c,c);
+function stopCamera(){
+if(stream)stream.getTracks().forEach(t=>t.stop());
+stream=null;
+document.getElementById('camera').classList.add('hide');
+document.getElementById('cameraMessage').classList.remove('hide');
+document.getElementById('camState').textContent='Standby';
 }
 
-function loadTheme(){
- const t=JSON.parse(localStorage.getItem('jTheme')||'null');
- if(t)setTheme(t[0],t[1]);
+async function analyzeCamera(){
+if(!stream){alert('Activate camera first.');return;}
+const v=document.getElementById('camera');
+const c=document.createElement('canvas');
+c.width=v.videoWidth;
+c.height=v.videoHeight;
+c.getContext('2d').drawImage(v,0,0);
+document.getElementById('visionResult').textContent='Analyzing image...';
+try{
+const r=await fetch('https://jarvis-assistant-ten-azure.vercel.app/api/vision',{
+method:'POST',
+headers:{'Content-Type':'application/json'},
+body:JSON.stringify({image:c.toDataURL('image/jpeg',.75)})
+});
+const d=await r.json();
+if(!r.ok)throw new Error(d.error||'Vision service unavailable');
+document.getElementById('visionResult').textContent=d.description||'Analysis complete.';
+}catch(e){
+document.getElementById('visionResult').textContent='Vision service is not connected yet.';
+}
 }
 
-restoreApps();
-renderMemory();
-renderTasks();
-loadTheme();
+/* 3D HOLOGRAM ENGINE */
 </script>
- 
-<!-- JARVIS 3D HOLOGRAM UPGRADE -->
+
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 
-const holoPage = document.getElementById('hologram');
+const lab=document.getElementById('jarvisLab');
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(50,1,.1,100);
+camera.position.z=5;
 
-const lab = document.createElement('div');
-lab.id = 'jarvis3d';
-lab.style.cssText = `
-width:100%;
-height:430px;
-position:relative;
-overflow:hidden;
-background:radial-gradient(ellipse,#063653,#020811 75%);
-border:1px solid #20d9ff;
-border-radius:12px;
-touch-action:none;
-`;
-
-const controls = document.createElement('div');
-controls.style.cssText = `
-display:flex;
-gap:8px;
-flex-wrap:wrap;
-margin-top:12px;
-`;
-
-controls.innerHTML = `
-<button id="jEarth">EARTH</button>
-<button id="jSphere">ENERGY CORE</button>
-<button id="jCube">3D CUBE</button>
-<button id="jReset">RESET VIEW</button>
-`;
-
-const heading = holoPage.querySelector('.heading');
-heading.after(lab, controls);
-
-const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x020811);
-
-const camera = new THREE.PerspectiveCamera(
-60,
-1,
-0.1,
-100
-);
-
-camera.position.z = 5;
-
-const renderer = new THREE.WebGLRenderer({
-antialias:true,
-alpha:true
-});
-
-renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
-renderer.setSize(lab.clientWidth,lab.clientHeight);
-renderer.setClearColor(0x020811,1);
-
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 lab.appendChild(renderer.domElement);
 
-const ambient = new THREE.AmbientLight(0x66ccff,2);
-scene.add(ambient);
-
-const light = new THREE.PointLight(0x20d9ff,35);
-light.position.set(3,3,5);
+scene.add(new THREE.AmbientLight(0x9acfff,1.5));
+const light=new THREE.PointLight(0x168cff,25);
+light.position.set(2,3,5);
 scene.add(light);
 
-const group = new THREE.Group();
+const group=new THREE.Group();
 scene.add(group);
 
-let currentObject;
-let objectName = 'EARTH';
+let currentObject=null;
+let imageMesh=null;
+let touchDistance=0;
+let pointer=null;
 
 function clearObject(){
 if(currentObject){
 group.remove(currentObject);
-currentObject.traverse(child=>{
-if(child.geometry)child.geometry.dispose();
-if(child.material){
-if(Array.isArray(child.material)){
-child.material.forEach(m=>m.dispose());
-}else child.material.dispose();
+currentObject.traverse(o=>{
+if(o.geometry)o.geometry.dispose();
+if(o.material){
+if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());
+else o.material.dispose();
 }
 });
+currentObject=null;
+imageMesh=null;
 }
 }
 
 function createEarth(){
 clearObject();
-
-const earth = new THREE.Group();
-
-const geometry = new THREE.SphereGeometry(1.35,64,64);
-
-const material = new THREE.MeshStandardMaterial({
-color:0x087fc4,
-metalness:0.35,
-roughness:0.5,
-wireframe:false
-});
-
-const planet = new THREE.Mesh(geometry,material);
-earth.add(planet);
-
-const atmosphere = new THREE.Mesh(
-new THREE.SphereGeometry(1.42,48,48),
-new THREE.MeshBasicMaterial({
-color:0x20d9ff,
-transparent:true,
-opacity:0.12,
-side:THREE.BackSide
+const g=new THREE.Group();
+const planet=new THREE.Mesh(
+new THREE.SphereGeometry(1.3,48,48),
+new THREE.MeshStandardMaterial({
+color:0x1269a2,
+metalness:.35,
+roughness:.6
 })
 );
-
-earth.add(atmosphere);
-
-const grid = new THREE.Mesh(
-new THREE.SphereGeometry(1.37,24,16),
+g.add(planet);
+const grid=new THREE.Mesh(
+new THREE.SphereGeometry(1.32,24,16),
 new THREE.MeshBasicMaterial({
-color:0x20d9ff,
+color:0x45c8ff,
 wireframe:true,
 transparent:true,
-opacity:0.24
+opacity:.2
 })
 );
-
-earth.add(grid);
-
-currentObject = earth;
-group.add(earth);
-objectName = 'EARTH';
+g.add(grid);
+currentObject=g;
+group.add(g);
 }
 
-function createSphere(){
+function uploadImage(file){
+if(!file||!file.type.startsWith('image/'))return;
+const url=URL.createObjectURL(file);
+const image=new Image();
+image.onload=()=>{
 clearObject();
-
-const sphere = new THREE.Group();
-
-const core = new THREE.Mesh(
-new THREE.IcosahedronGeometry(1.2,2),
-new THREE.MeshStandardMaterial({
-color:0x20d9ff,
-emissive:0x087cff,
-emissiveIntensity:2,
-metalness:0.8,
-roughness:0.2,
-wireframe:true
-})
-);
-
-sphere.add(core);
-
-const ring = new THREE.Mesh(
-new THREE.TorusGeometry(1.7,0.018,8,100),
-new THREE.MeshBasicMaterial({color:0x20d9ff})
-);
-
-ring.rotation.x = 1;
-sphere.add(ring);
-
-currentObject = sphere;
-group.add(sphere);
-objectName = 'ENERGY CORE';
-}
-
-function createCube(){
-clearObject();
-
-const cube = new THREE.Mesh(
-new THREE.BoxGeometry(1.8,1.8,1.8),
-new THREE.MeshStandardMaterial({
-color:0x20d9ff,
-emissive:0x087cff,
-emissiveIntensity:0.6,
-wireframe:true
-})
-);
-
-currentObject = cube;
-group.add(cube);
-objectName = '3D CUBE';
+const texture=new THREE.Texture(image);
+texture.colorSpace=THREE.SRGBColorSpace;
+texture.needsUpdate=true;
+const aspect=image.width/image.height;
+const width=aspect>=1?3:3*aspect;
+const height=aspect>=1?3/aspect:3;
+const geometry=new THREE.PlaneGeometry(width,height);
+const material=new THREE.MeshBasicMaterial({
+map:texture,
+transparent:true,
+side:THREE.DoubleSide
+});
+imageMesh=new THREE.Mesh(geometry,material);
+currentObject=imageMesh;
+group.add(imageMesh);
+document.getElementById('holoStatus').textContent='Image projected. Drag to rotate or move. Pinch to zoom.';
+URL.revokeObjectURL(url);
+};
+image.onerror=()=>{
+document.getElementById('holoStatus').textContent='Could not load that image.';
+URL.revokeObjectURL(url);
+};
+image.src=url;
 }
 
 createEarth();
 
-document.getElementById('jEarth').onclick=createEarth;
-document.getElementById('jSphere').onclick=createSphere;
-document.getElementById('jCube').onclick=createCube;
+document.getElementById('holoFile').addEventListener('change',e=>{
+uploadImage(e.target.files[0]);
+e.target.value='';
+});
 
-document.getElementById('jReset').onclick=()=>{
-group.rotation.set(0,0,0);
-camera.position.set(0,0,5);
+window.setMode=function(mode){
+holoMode=mode;
+document.getElementById('holoStatus').textContent='Interaction mode: '+mode.toUpperCase();
 };
 
-let dragging=false;
-let previousX=0;
-let previousY=0;
-let pinchDistance=0;
+window.zoomHolo=function(direction){
+camera.position.z=Math.max(2,Math.min(12,camera.position.z-direction*.5));
+};
 
-function distance(a,b){
-return Math.hypot(
-a.clientX-b.clientX,
-a.clientY-b.clientY
-);
+window.resetHolo=function(){
+camera.position.set(0,0,5);
+group.position.set(0,0,0);
+group.rotation.set(0,0,0);
+group.scale.set(1,1,1);
+};
+
+window.toggleExpand=function(){
+const el=document.getElementById('jarvisLab');
+if(!document.fullscreenElement){
+el.requestFullscreen?.();
+}else{
+document.exitFullscreen?.();
 }
+};
+
+function resizeHolo(){
+const w=lab.clientWidth;
+const h=lab.clientHeight;
+if(!w||!h)return;
+camera.aspect=w/h;
+camera.updateProjectionMatrix();
+renderer.setSize(w,h);
+}
+window.resizeHolo=resizeHolo;
+window.addEventListener('resize',resizeHolo);
 
 lab.addEventListener('pointerdown',e=>{
-if(e.pointerType==='mouse'){
-dragging=true;
-previousX=e.clientX;
-previousY=e.clientY;
-}
+pointer={x:e.clientX,y:e.clientY};
+lab.setPointerCapture(e.pointerId);
 });
 
 lab.addEventListener('pointermove',e=>{
-if(!dragging||e.pointerType!=='mouse')return;
-
-group.rotation.y+=(e.clientX-previousX)*0.008;
-group.rotation.x+=(e.clientY-previousY)*0.008;
-
-previousX=e.clientX;
-previousY=e.clientY;
+if(!pointer)return;
+const dx=e.clientX-pointer.x;
+const dy=e.clientY-pointer.y;
+if(holoMode==='rotate'){
+group.rotation.y+=dx*.008;
+group.rotation.x+=dy*.008;
+}else{
+group.position.x+=dx*.006;
+group.position.y-=dy*.006;
+}
+pointer={x:e.clientX,y:e.clientY};
 });
 
-window.addEventListener('pointerup',()=>{
-dragging=false;
-});
+lab.addEventListener('pointerup',()=>pointer=null);
+lab.addEventListener('pointercancel',()=>pointer=null);
+
+lab.addEventListener('wheel',e=>{
+camera.position.z=Math.max(2,Math.min(12,camera.position.z+e.deltaY*.005));
+},{passive:true});
 
 lab.addEventListener('touchstart',e=>{
 if(e.touches.length===2){
-pinchDistance=distance(e.touches[0],e.touches[1]);
+touchDistance=Math.hypot(
+e.touches[0].clientX-e.touches[1].clientX,
+e.touches[0].clientY-e.touches[1].clientY
+);
 }
 },{passive:true});
 
 lab.addEventListener('touchmove',e=>{
-if(e.touches.length===1){
-group.rotation.y+=e.touches[0].movementX||0;
-}else if(e.touches.length===2){
-const next=distance(e.touches[0],e.touches[1]);
-
-camera.position.z=Math.max(
-2.5,
-Math.min(10,camera.position.z+(pinchDistance-next)*0.01)
+if(e.touches.length===2){
+const next=Math.hypot(
+e.touches[0].clientX-e.touches[1].clientX,
+e.touches[0].clientY-e.touches[1].clientY
 );
-
-pinchDistance=next;
+camera.position.z=Math.max(2,Math.min(12,camera.position.z+(touchDistance-next)*.012));
+touchDistance=next;
 }
 },{passive:true});
 
-lab.addEventListener('wheel',e=>{
-camera.position.z=Math.max(
-2.5,
-Math.min(10,camera.position.z+e.deltaY*0.005)
-);
-});
-
-function resize(){
-const width=lab.clientWidth;
-const height=lab.clientHeight;
-
-camera.aspect=width/height;
-camera.updateProjectionMatrix();
-
-renderer.setSize(width,height);
-}
-
-window.addEventListener('resize',resize);
-
 function animate(){
 requestAnimationFrame(animate);
-
-if(currentObject){
-currentObject.rotation.y+=0.002;
-}
-
 renderer.render(scene,camera);
 }
-
+resizeHolo();
 animate();
 
-console.log('JARVIS 3D HOLOGRAM INITIALIZED');
+window.addEventListener('pageshow',resizeHolo);
+</script>
+
+<script>
+async function analyzeHologram(){
+if(!holoImage){
+document.getElementById('partsList').textContent='Upload an image first.';
+return;
+}
+document.getElementById('partsList').textContent='Analyzing image...';
+try{
+const r=await fetch('https://jarvis-assistant-ten-azure.vercel.app/api/vision',{
+method:'POST',
+headers:{'Content-Type':'application/json'},
+body:JSON.stringify({image:holoImage})
+});
+const d=await r.json();
+if(!r.ok)throw new Error(d.error||'Vision service unavailable');
+const parts=document.getElementById('partsList');
+parts.innerHTML='';
+(d.components||[]).forEach(part=>{
+const b=document.createElement('button');
+b.className='part';
+b.textContent=part.name||'Unidentified component';
+const small=document.createElement('small');
+small.textContent=part.function||'Function not identified';
+b.append(small);
+parts.append(b);
+});
+if(!parts.children.length)parts.textContent=d.description||'No components were returned.';
+}catch(e){
+document.getElementById('partsList').textContent='Vision backend is not connected yet.';
+}
+}
 </script>
 
 </body>
