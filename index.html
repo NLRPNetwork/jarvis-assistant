@@ -121,7 +121,7 @@ textarea{min-height:95px;resize:vertical}
  height:330px;overflow:auto;background:#030b13;border:1px solid var(--line);
  border-radius:8px;padding:12px
 }
-.msg{padding:10px;margin:7px 0;background:#0b2030;border-left:2px solid var(--accent);border-radius:4px;line-height:1.5}
+.msg{padding:10px;margin:7px 0;background:#0b2030;border-left:2px solid var(--accent);border-radius:4px;line-height:1.5;overflow-wrap:anywhere}
 .msg.user{border-color:#9baec0}
 .muted{color:var(--muted);font-size:11px}
 .camera{
@@ -243,13 +243,13 @@ footer{text-align:center;color:#52778a;font-size:9px;padding:30px}
  <div class="heading">AI ASSISTANT</div>
  <p class="sub">Talk or type. Spoken replies are available in supported browsers.</p>
  <div class="panel">
-  <div class="chatlog" id="chatlog"><div class="msg">J.A.R.V.I.S.: Interface online. Connect a secure AI backend to enable intelligent conversations.</div></div>
+  <div class="chatlog" id="chatlog"><div class="msg">J.A.R.V.I.S.: Interface online. Secure AI connection ready to initialize.</div></div>
   <div class="actions">
    <input id="chatInput" placeholder="Ask JARVIS anything..." onkeydown="if(event.key==='Enter')sendMessage()">
    <button class="primary" onclick="sendMessage()">SEND</button>
   </div>
   <div class="actions"><button onclick="startListening()">VOICE INPUT</button><button onclick="stopSpeaking()">STOP VOICE</button></div>
-  <p class="muted">AI brain requires a secure backend. GitHub Pages cannot safely store an AI API key.</p>
+  <p class="muted">Your AI requests are sent securely through your Vercel backend. Your API key stays on the server.</p>
  </div>
 </section>
 
@@ -395,7 +395,7 @@ footer{text-align:center;color:#52778a;font-size:9px;padding:30px}
   </div>
   <div class="panel span6">
    <h2>CONNECTION STATUS</h2>
-   <div class="statrow"><span>AI backend</span><strong>Not connected</strong></div>
+   <div class="statrow"><span>AI backend</span><strong id="settingsAiState">Connected when tested</strong></div>
    <div class="statrow"><span>Vision backend</span><strong>Not connected</strong></div>
    <div class="statrow"><span>Discord integration</span><strong>Not connected</strong></div>
    <div class="statrow"><span>Computer control</span><strong>Not connected</strong></div>
@@ -422,6 +422,8 @@ footer{text-align:center;color:#52778a;font-size:9px;padding:30px}
 
 <script>
 let stream=null,recognition=null,holoIndex=0;
+
+const API_URL='https://jarvis-assistant-ten-azure.vercel.app/api/chat';
 
 const destinations={
  youtube:'https://www.youtube.com',
@@ -511,32 +513,64 @@ function speak(t){
  const u=new SpeechSynthesisUtterance(t);
  u.rate=1;speechSynthesis.speak(u);
 }
-function stopSpeaking(){if('speechSynthesis'in window)speechSynthesis.cancel()}
+
+function stopSpeaking(){
+ if('speechSynthesis'in window)speechSynthesis.cancel();
+}
 
 async function sendMessage(){
  const input=document.getElementById('chatInput');
  const message=input.value.trim();
+
  if(!message)return;
- input.value='';addChat('YOU',message);
+
+ input.value='';
+ addChat('YOU',message);
+
+ const status=document.getElementById('aiState');
+ const settingsStatus=document.getElementById('settingsAiState');
+
+ if(status)status.textContent='Connecting...';
+ if(settingsStatus)settingsStatus.textContent='Connecting...';
+
  try{
-  const r=await fetch('/api/chat',{
+  const response=await fetch(API_URL,{
    method:'POST',
    headers:{'Content-Type':'application/json'},
    body:JSON.stringify({message})
   });
-  if(!r.ok)throw Error();
-  const d=await r.json();
-  const reply=d.reply||'No response received.';
-  addChat('J.A.R.V.I.S.',reply);speak(reply);
- }catch(e){
-  const reply='My secure AI brain is not connected yet. I can launch supported apps from the command center, but intelligent conversation needs a backend connection.';
-  addChat('J.A.R.V.I.S.',reply);speak(reply);
+
+  const data=await response.json();
+
+  if(!response.ok){
+   throw new Error(data.error||'AI connection failed.');
+  }
+
+  const reply=data.reply||'No response received.';
+
+  if(status)status.textContent='Connected';
+  if(settingsStatus)settingsStatus.textContent='Connected';
+
+  addChat('J.A.R.V.I.S.',reply);
+  speak(reply);
+
+ }catch(error){
+  if(status)status.textContent='Connection error';
+  if(settingsStatus)settingsStatus.textContent='Connection error';
+
+  addChat(
+   'J.A.R.V.I.S.',
+   'I encountered a connection error. '+error.message
+  );
  }
 }
 
 function startListening(){
  const S=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!S){alert('Voice recognition is not supported in this browser.');return}
+ if(!S){
+  alert('Voice recognition is not supported in this browser.');
+  return;
+ }
  recognition=new S();
  recognition.lang='en-US';
  recognition.onresult=e=>{
@@ -553,7 +587,9 @@ async function startCamera(){
   v.srcObject=stream;v.classList.remove('hide');
   document.getElementById('cameraMessage').classList.add('hide');
   document.getElementById('camState').textContent='ACTIVE';
- }catch(e){alert('Camera permission was denied or unavailable.')}
+ }catch(e){
+  alert('Camera permission was denied or unavailable.');
+ }
 }
 
 function stopCamera(){
@@ -565,22 +601,31 @@ function stopCamera(){
 }
 
 async function analyzeCamera(){
- if(!stream){alert('Activate camera first.');return}
+ if(!stream){
+  alert('Activate camera first.');
+  return;
+ }
+
  const v=document.getElementById('camera');
  const c=document.createElement('canvas');
  c.width=v.videoWidth;c.height=v.videoHeight;
  c.getContext('2d').drawImage(v,0,0);
+
  document.getElementById('visionResult').textContent='Analyzing...';
+
  try{
-  const r=await fetch('/api/vision',{
+  const r=await fetch('https://jarvis-assistant-ten-azure.vercel.app/api/vision',{
    method:'POST',
    headers:{'Content-Type':'application/json'},
    body:JSON.stringify({image:c.toDataURL('image/jpeg',.75)})
   });
-  if(!r.ok)throw Error();
+
+  if(!r.ok)throw new Error('Vision backend is not configured.');
+
   const d=await r.json();
   document.getElementById('visionResult').textContent=d.description||'No description returned.';
   speak(d.description||'Analysis complete.');
+
  }catch(e){
   document.getElementById('visionResult').textContent='Vision backend is not connected yet.';
  }
@@ -590,6 +635,7 @@ function updateHolo(){
  const t=document.getElementById('holoText').value.trim();
  if(t)document.getElementById('holoObject').textContent=t.slice(0,14);
 }
+
 function cycleHolo(){
  const a=['⬡','◈','◎','◇','✧','△'];
  holoIndex=(holoIndex+1)%a.length;
@@ -600,45 +646,77 @@ function saveMemory(){
  const v=document.getElementById('memoryInput').value.trim();
  if(!v)return;
  const a=JSON.parse(localStorage.getItem('jMemory')||'[]');
- a.push(v);localStorage.setItem('jMemory',JSON.stringify(a));
+ a.push(v);
+ localStorage.setItem('jMemory',JSON.stringify(a));
  document.getElementById('memoryInput').value='';
  renderMemory();
 }
+
 function renderMemory(){
  const a=JSON.parse(localStorage.getItem('jMemory')||'[]');
- const el=document.getElementById('memoryList');el.innerHTML='';
+ const el=document.getElementById('memoryList');
+ el.innerHTML='';
+
  a.forEach((v,i)=>{
-  const d=document.createElement('div');d.className='listitem';
-  const s=document.createElement('span');s.textContent=v;
-  const b=document.createElement('button');b.textContent='DELETE';
+  const d=document.createElement('div');
+  d.className='listitem';
+
+  const s=document.createElement('span');
+  s.textContent=v;
+
+  const b=document.createElement('button');
+  b.textContent='DELETE';
+
   b.onclick=()=>{
-   a.splice(i,1);localStorage.setItem('jMemory',JSON.stringify(a));renderMemory();
+   a.splice(i,1);
+   localStorage.setItem('jMemory',JSON.stringify(a));
+   renderMemory();
   };
-  d.append(s,b);el.append(d);
+
+  d.append(s,b);
+  el.append(d);
  });
+
  counts();
 }
 
 function addTask(){
  const v=document.getElementById('taskInput').value.trim();
  if(!v)return;
+
  const a=JSON.parse(localStorage.getItem('jTasks')||'[]');
- a.push(v);localStorage.setItem('jTasks',JSON.stringify(a));
+ a.push(v);
+ localStorage.setItem('jTasks',JSON.stringify(a));
+
  document.getElementById('taskInput').value='';
  renderTasks();
 }
+
 function renderTasks(){
  const a=JSON.parse(localStorage.getItem('jTasks')||'[]');
- const el=document.getElementById('taskList');el.innerHTML='';
+ const el=document.getElementById('taskList');
+ el.innerHTML='';
+
  a.forEach((v,i)=>{
-  const d=document.createElement('div');d.className='listitem';
-  const s=document.createElement('span');s.textContent=v;
-  const b=document.createElement('button');b.textContent='DONE';
+  const d=document.createElement('div');
+  d.className='listitem';
+
+  const s=document.createElement('span');
+  s.textContent=v;
+
+  const b=document.createElement('button');
+  b.textContent='DONE';
+
   b.onclick=()=>{
-   a.splice(i,1);localStorage.setItem('jTasks',JSON.stringify(a));renderTasks();
+   a.splice(i,1);
+   localStorage.setItem('jTasks',JSON.stringify(a));
+   renderTasks();
   };
-  d.append(s,b);el.append(d);
+
+  d.append(s,b);
+  el.append(d);
  });
+
  counts();
 }
 
@@ -653,10 +731,12 @@ function setTheme(a,g){
  document.documentElement.style.setProperty('--glow',g);
  localStorage.setItem('jTheme',JSON.stringify([a,g]));
 }
+
 function customTheme(){
  const c=document.getElementById('customColor').value;
  setTheme(c,c);
 }
+
 function loadTheme(){
  const t=JSON.parse(localStorage.getItem('jTheme')||'null');
  if(t)setTheme(t[0],t[1]);
