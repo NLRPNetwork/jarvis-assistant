@@ -747,5 +747,289 @@ renderMemory();
 renderTasks();
 loadTheme();
 </script>
+ 
+<!-- JARVIS 3D HOLOGRAM UPGRADE -->
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+
+const holoPage = document.getElementById('hologram');
+
+const lab = document.createElement('div');
+lab.id = 'jarvis3d';
+lab.style.cssText = `
+width:100%;
+height:430px;
+position:relative;
+overflow:hidden;
+background:radial-gradient(ellipse,#063653,#020811 75%);
+border:1px solid #20d9ff;
+border-radius:12px;
+touch-action:none;
+`;
+
+const controls = document.createElement('div');
+controls.style.cssText = `
+display:flex;
+gap:8px;
+flex-wrap:wrap;
+margin-top:12px;
+`;
+
+controls.innerHTML = `
+<button id="jEarth">EARTH</button>
+<button id="jSphere">ENERGY CORE</button>
+<button id="jCube">3D CUBE</button>
+<button id="jReset">RESET VIEW</button>
+`;
+
+const heading = holoPage.querySelector('.heading');
+heading.after(lab, controls);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x020811);
+
+const camera = new THREE.PerspectiveCamera(
+60,
+1,
+0.1,
+100
+);
+
+camera.position.z = 5;
+
+const renderer = new THREE.WebGLRenderer({
+antialias:true,
+alpha:true
+});
+
+renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+renderer.setSize(lab.clientWidth,lab.clientHeight);
+renderer.setClearColor(0x020811,1);
+
+lab.appendChild(renderer.domElement);
+
+const ambient = new THREE.AmbientLight(0x66ccff,2);
+scene.add(ambient);
+
+const light = new THREE.PointLight(0x20d9ff,35);
+light.position.set(3,3,5);
+scene.add(light);
+
+const group = new THREE.Group();
+scene.add(group);
+
+let currentObject;
+let objectName = 'EARTH';
+
+function clearObject(){
+if(currentObject){
+group.remove(currentObject);
+currentObject.traverse(child=>{
+if(child.geometry)child.geometry.dispose();
+if(child.material){
+if(Array.isArray(child.material)){
+child.material.forEach(m=>m.dispose());
+}else child.material.dispose();
+}
+});
+}
+}
+
+function createEarth(){
+clearObject();
+
+const earth = new THREE.Group();
+
+const geometry = new THREE.SphereGeometry(1.35,64,64);
+
+const material = new THREE.MeshStandardMaterial({
+color:0x087fc4,
+metalness:0.35,
+roughness:0.5,
+wireframe:false
+});
+
+const planet = new THREE.Mesh(geometry,material);
+earth.add(planet);
+
+const atmosphere = new THREE.Mesh(
+new THREE.SphereGeometry(1.42,48,48),
+new THREE.MeshBasicMaterial({
+color:0x20d9ff,
+transparent:true,
+opacity:0.12,
+side:THREE.BackSide
+})
+);
+
+earth.add(atmosphere);
+
+const grid = new THREE.Mesh(
+new THREE.SphereGeometry(1.37,24,16),
+new THREE.MeshBasicMaterial({
+color:0x20d9ff,
+wireframe:true,
+transparent:true,
+opacity:0.24
+})
+);
+
+earth.add(grid);
+
+currentObject = earth;
+group.add(earth);
+objectName = 'EARTH';
+}
+
+function createSphere(){
+clearObject();
+
+const sphere = new THREE.Group();
+
+const core = new THREE.Mesh(
+new THREE.IcosahedronGeometry(1.2,2),
+new THREE.MeshStandardMaterial({
+color:0x20d9ff,
+emissive:0x087cff,
+emissiveIntensity:2,
+metalness:0.8,
+roughness:0.2,
+wireframe:true
+})
+);
+
+sphere.add(core);
+
+const ring = new THREE.Mesh(
+new THREE.TorusGeometry(1.7,0.018,8,100),
+new THREE.MeshBasicMaterial({color:0x20d9ff})
+);
+
+ring.rotation.x = 1;
+sphere.add(ring);
+
+currentObject = sphere;
+group.add(sphere);
+objectName = 'ENERGY CORE';
+}
+
+function createCube(){
+clearObject();
+
+const cube = new THREE.Mesh(
+new THREE.BoxGeometry(1.8,1.8,1.8),
+new THREE.MeshStandardMaterial({
+color:0x20d9ff,
+emissive:0x087cff,
+emissiveIntensity:0.6,
+wireframe:true
+})
+);
+
+currentObject = cube;
+group.add(cube);
+objectName = '3D CUBE';
+}
+
+createEarth();
+
+document.getElementById('jEarth').onclick=createEarth;
+document.getElementById('jSphere').onclick=createSphere;
+document.getElementById('jCube').onclick=createCube;
+
+document.getElementById('jReset').onclick=()=>{
+group.rotation.set(0,0,0);
+camera.position.set(0,0,5);
+};
+
+let dragging=false;
+let previousX=0;
+let previousY=0;
+let pinchDistance=0;
+
+function distance(a,b){
+return Math.hypot(
+a.clientX-b.clientX,
+a.clientY-b.clientY
+);
+}
+
+lab.addEventListener('pointerdown',e=>{
+if(e.pointerType==='mouse'){
+dragging=true;
+previousX=e.clientX;
+previousY=e.clientY;
+}
+});
+
+lab.addEventListener('pointermove',e=>{
+if(!dragging||e.pointerType!=='mouse')return;
+
+group.rotation.y+=(e.clientX-previousX)*0.008;
+group.rotation.x+=(e.clientY-previousY)*0.008;
+
+previousX=e.clientX;
+previousY=e.clientY;
+});
+
+window.addEventListener('pointerup',()=>{
+dragging=false;
+});
+
+lab.addEventListener('touchstart',e=>{
+if(e.touches.length===2){
+pinchDistance=distance(e.touches[0],e.touches[1]);
+}
+},{passive:true});
+
+lab.addEventListener('touchmove',e=>{
+if(e.touches.length===1){
+group.rotation.y+=e.touches[0].movementX||0;
+}else if(e.touches.length===2){
+const next=distance(e.touches[0],e.touches[1]);
+
+camera.position.z=Math.max(
+2.5,
+Math.min(10,camera.position.z+(pinchDistance-next)*0.01)
+);
+
+pinchDistance=next;
+}
+},{passive:true});
+
+lab.addEventListener('wheel',e=>{
+camera.position.z=Math.max(
+2.5,
+Math.min(10,camera.position.z+e.deltaY*0.005)
+);
+});
+
+function resize(){
+const width=lab.clientWidth;
+const height=lab.clientHeight;
+
+camera.aspect=width/height;
+camera.updateProjectionMatrix();
+
+renderer.setSize(width,height);
+}
+
+window.addEventListener('resize',resize);
+
+function animate(){
+requestAnimationFrame(animate);
+
+if(currentObject){
+currentObject.rotation.y+=0.002;
+}
+
+renderer.render(scene,camera);
+}
+
+animate();
+
+console.log('JARVIS 3D HOLOGRAM INITIALIZED');
+</script>
+
 </body>
 </html>
