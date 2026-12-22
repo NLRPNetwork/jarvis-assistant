@@ -3,418 +3,432 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#030711">
-<title>J.A.R.V.I.S. | UrfavLabs</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>J.A.R.V.I.S. | Stark Command</title>
 <style>
 :root {
-  --blue:#28baff;
-  --cyan:#80eaff;
-  --bg:#030711;
-  --panel:#091525;
-  --line:#174568;
-  --muted:#7395ad;
+  --blue:#00c8ff;
+  --cyan:#70edff;
+  --bg:#020812;
+  --panel:rgba(4,25,43,.82);
+  --line:rgba(0,200,255,.35);
+  --text:#d9f8ff;
 }
 *{box-sizing:border-box}
-body {
- margin:0;background:var(--bg);color:#e3f5ff;
- font-family:Arial,sans-serif;min-height:100vh;
+body{
+ margin:0;background:radial-gradient(ellipse at center,#09233a 0%,#020812 65%,#01040a 100%);
+ color:var(--text);font-family:Arial,sans-serif;min-height:100vh;
+ overflow-x:hidden;
 }
-button,input,textarea{font:inherit}
-button{cursor:pointer}
-header {
- height:65px;padding:0 22px;
- display:flex;align-items:center;justify-content:space-between;
- border-bottom:1px solid var(--line);
- background:#050d19;
- position:sticky;top:0;z-index:5;
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;opacity:.15;
+ background-image:linear-gradient(rgba(0,200,255,.12) 1px,transparent 1px),
+ linear-gradient(90deg,rgba(0,200,255,.12) 1px,transparent 1px);
+ background-size:42px 42px;z-index:-1;
 }
-.brand{font-size:20px;letter-spacing:4px;color:var(--cyan);font-weight:bold}
-.brand small{display:block;font-size:9px;letter-spacing:2px;color:var(--muted);margin-top:5px}
-.status{font-size:10px;color:#54e8ac;letter-spacing:1px}
-.layout{display:grid;grid-template-columns:210px 1fr 260px;min-height:calc(100vh - 65px)}
-.sidebar{padding:20px 12px;border-right:1px solid var(--line)}
-.right{padding:20px 12px;border-left:1px solid var(--line)}
-.section-label{font-size:10px;letter-spacing:2px;color:var(--muted);margin:15px 10px}
-.nav {
- display:flex;align-items:center;gap:12px;width:100%;
- background:transparent;border:1px solid transparent;
- color:#a9c5d8;padding:13px 12px;border-radius:8px;
- text-align:left;margin-bottom:5px;font-size:12px;
+header{
+ height:65px;border-bottom:1px solid var(--line);display:flex;
+ align-items:center;justify-content:space-between;padding:0 22px;
+ background:rgba(0,8,18,.8);position:sticky;top:0;z-index:5;
 }
-.nav:hover,.nav.active{background:#0b2034;border-color:#15527c;color:var(--cyan)}
-main{padding:25px;max-width:1100px;width:100%;margin:auto}
-.topline{display:flex;justify-content:space-between;align-items:center;gap:10px}
-h1{font-size:20px;letter-spacing:3px;margin:0}
-.muted{color:var(--muted);font-size:11px}
-.core-wrap{text-align:center;padding:25px 0}
-.core {
- width:210px;height:210px;border:1px solid #168ed2;
- border-radius:50%;margin:auto;display:grid;place-items:center;
- position:relative;
- background:radial-gradient(circle,#0b3558 0%,#07182a 48%,#030711 72%);
- box-shadow:0 0 35px #008bd955,inset 0 0 35px #008bd933;
- animation:pulse 4s infinite;
+.logo{font-size:20px;letter-spacing:5px;color:var(--cyan);font-weight:bold}
+.status{font-size:11px;color:#70edff;letter-spacing:2px}
+.layout{display:grid;grid-template-columns:190px 1fr;min-height:calc(100vh - 65px)}
+aside{border-right:1px solid var(--line);padding:18px 10px;background:rgba(0,8,18,.5)}
+nav button{
+ width:100%;padding:13px 10px;margin:4px 0;background:transparent;
+ color:#9bcddd;border:1px solid transparent;text-align:left;cursor:pointer;
+ border-radius:5px;font-size:12px;letter-spacing:1px;
 }
-.core:before,.core:after{
- content:"";position:absolute;border:1px dashed #40bfff88;border-radius:50%;
+nav button:hover,nav button.active{border-color:var(--line);background:rgba(0,200,255,.1);color:white}
+main{padding:22px;max-width:1500px;width:100%;margin:auto}
+.page{display:none}.page.active{display:block}
+h1{font-size:22px;font-weight:400;letter-spacing:4px;color:var(--cyan)}
+h2{font-size:13px;letter-spacing:2px;color:var(--cyan);font-weight:500}
+.panel{
+ background:var(--panel);border:1px solid var(--line);padding:17px;
+ border-radius:8px;box-shadow:0 0 22px rgba(0,170,255,.06);
 }
-.core:before{inset:12px;animation:spin 20s linear infinite}
-.core:after{inset:29px;border-style:solid;border-color:#168bd966;animation:spin 12s linear infinite reverse}
-.core-inner{font-size:48px;color:#8deaff;text-shadow:0 0 25px #16baff}
-@keyframes pulse{50%{box-shadow:0 0 65px #008bd988,inset 0 0 55px #008bd944}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.reactor-wrap{display:flex;justify-content:center;align-items:center;min-height:290px}
+.reactor{
+ width:180px;height:180px;border-radius:50%;border:2px solid var(--cyan);
+ display:grid;place-items:center;position:relative;
+ box-shadow:0 0 25px #00c8ff, inset 0 0 25px #008cff;
+ animation:pulse 3s infinite;
+}
+.reactor:before,.reactor:after{
+ content:"";position:absolute;border:1px solid var(--blue);border-radius:50%;
+ inset:-15px;animation:spin 12s linear infinite;
+}
+.reactor:after{inset:-29px;border-style:dashed;animation-direction:reverse;animation-duration:20s}
+.core{width:65px;height:65px;background:#8df5ff;border-radius:50%;box-shadow:0 0 35px 12px #00c8ff}
 @keyframes spin{to{transform:rotate(360deg)}}
-.core.listening{box-shadow:0 0 85px #16cfff,inset 0 0 50px #16cfff}
-.core.speaking{box-shadow:0 0 85px #1bffad,inset 0 0 50px #1bffad}
-.core-title{letter-spacing:5px;font-size:17px;margin-top:20px}
-.core-state{font-size:10px;color:var(--cyan);letter-spacing:3px;margin-top:8px}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0}
-.card,.panel{
- background:linear-gradient(145deg,#0b1b2d,#07111e);
- border:1px solid var(--line);border-radius:10px;padding:15px;
+@keyframes pulse{50%{box-shadow:0 0 55px #00c8ff,inset 0 0 35px #008cff}}
+button,.action{
+ background:rgba(0,150,210,.12);border:1px solid var(--line);
+ color:var(--cyan);padding:10px 13px;border-radius:4px;cursor:pointer;
 }
-.card .symbol{font-size:22px;color:var(--cyan)}
-.card h3{font-size:10px;letter-spacing:1px;margin:12px 0 5px}
-.card p{font-size:10px;color:var(--muted);margin:0}
-.panel{margin-top:15px}
-.panel-heading{font-size:11px;letter-spacing:2px;color:var(--cyan);margin-bottom:15px}
-.chat-log{height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
-.message{padding:11px 13px;border-radius:8px;font-size:12px;line-height:1.6;max-width:90%;white-space:pre-wrap}
-.jarvis{background:#10273b;border:1px solid #174568;align-self:flex-start}
-.user{background:#0b4266;align-self:flex-end}
-.chat-controls{display:flex;gap:8px;margin-top:13px}
-input {
- min-width:0;flex:1;background:#030c17;border:1px solid #205174;
- color:white;padding:13px;border-radius:7px;outline:none;
+button:hover{background:rgba(0,200,255,.2)}
+input,textarea{
+ width:100%;background:#041321;border:1px solid var(--line);
+ padding:12px;color:white;border-radius:4px;outline:none;
 }
-.btn {
- border:1px solid #218ec8;background:#0b3553;
- color:#9eeaff;padding:11px 14px;border-radius:7px;
- font-size:11px;
+textarea{min-height:85px;resize:vertical}
+.chatlog{height:280px;overflow:auto;padding:12px;background:#020b14;border:1px solid var(--line);margin-bottom:12px}
+.msg{padding:9px;margin:7px 0;border-left:2px solid var(--blue);background:rgba(0,150,210,.08);font-size:13px}
+.user{border-color:#fff}
+.small{font-size:11px;color:#7ca9bb}
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:12px}
+.app{
+ text-decoration:none;color:var(--text);padding:18px 8px;text-align:center;
+ border:1px solid var(--line);background:rgba(0,120,180,.08);border-radius:7px;
 }
-.btn:hover{background:#14537a}
-.btn.primary{background:#087bb9;color:white}
-.tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.tools button{width:100%;text-align:left}
-.stat{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #15324b;font-size:11px}
-.stat span:last-child{color:#55dfb1}
-video{width:100%;border-radius:8px;background:#02060b;max-height:230px}
-footer{text-align:center;color:#41647c;font-size:9px;letter-spacing:2px;padding:25px}
-.mobile-menu{display:none}
-@media(max-width:850px){
+.app:hover{box-shadow:0 0 18px var(--blue);transform:translateY(-2px)}
+.app span{display:block;font-size:25px;margin-bottom:9px}
+.camera-box{position:relative;min-height:250px;background:#01050a;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
+video{width:100%;max-height:440px;object-fit:cover}
+.scanline{position:absolute;left:0;right:0;height:2px;background:#00eaff;box-shadow:0 0 15px #00eaff;animation:scan 3s linear infinite;pointer-events:none}
+@keyframes scan{from{top:0}to{top:100%}}
+.holo-stage{
+ min-height:330px;display:grid;place-items:center;position:relative;overflow:hidden;
+ background:radial-gradient(ellipse,rgba(0,160,255,.16),transparent 65%);
+ border:1px solid var(--line);
+}
+.holo-ring{width:190px;height:190px;border:2px solid #00d9ff;border-radius:50%;position:absolute;transform:rotateX(68deg);box-shadow:0 0 25px #00aaff}
+.holo-ring.two{width:250px;height:250px;transform:rotateX(68deg) rotateZ(30deg);border-style:dashed}
+.holo-object{font-size:70px;color:#8df5ff;text-shadow:0 0 25px #00c8ff;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-15px)}}
+.holo-label{position:absolute;bottom:20px;letter-spacing:3px;color:var(--cyan);font-size:11px}
+.stat{font-size:25px;color:var(--cyan);margin:8px 0}
+footer{text-align:center;color:#47758a;font-size:10px;padding:30px}
+@media(max-width:700px){
  .layout{grid-template-columns:1fr}
- .sidebar{display:flex;overflow-x:auto;padding:8px;border-right:0;border-bottom:1px solid var(--line)}
- .sidebar .section-label{display:none}
- .nav{white-space:nowrap;width:auto;margin:0 3px}
- .right{border:0;padding:10px 20px}
- .cards{grid-template-columns:repeat(2,1fr)}
- main{padding:17px}
+ aside{border-right:0;border-bottom:1px solid var(--line);padding:6px}
+ nav{display:flex;overflow-x:auto}
+ nav button{min-width:110px;text-align:center;font-size:10px}
+ main{padding:13px}
+ header{padding:0 12px}
 }
 </style>
 </head>
-
 <body>
 <header>
- <div class="brand">J.A.R.V.I.S.<small>URFAVLABS INTELLIGENCE SYSTEM</small></div>
- <div class="status">● INTERFACE ONLINE</div>
+ <div class="logo">J.A.R.V.I.S.</div>
+ <div class="status" id="systemStatus">● SYSTEM ONLINE</div>
+ <div class="small">STARK COMMAND // 3.0</div>
 </header>
 
 <div class="layout">
- <aside class="sidebar">
-  <div class="section-label">MAIN SYSTEM</div>
-  <button class="nav active" onclick="showSection('home')">◈ Dashboard</button>
-  <button class="nav" onclick="showSection('chat')">◎ AI Assistant</button>
-  <button class="nav" onclick="showSection('vision')">◉ Vision</button>
-  <button class="nav" onclick="showSection('memory')">▤ Memory</button>
-  <div class="section-label">OPERATIONS</div>
-  <button class="nav" onclick="showSection('web')">⌕ Web Search</button>
-  <button class="nav" onclick="showSection('apps')">▦ Integrations</button>
-  <button class="nav" onclick="showSection('system')">⚙ System</button>
- </aside>
+<aside>
+ <nav>
+  <button class="active" onclick="showPage('dashboard',this)">◈ DASHBOARD</button>
+  <button onclick="showPage('assistant',this)">◎ AI ASSISTANT</button>
+  <button onclick="showPage('apps',this)">▦ APP UNIVERSE</button>
+  <button onclick="showPage('vision',this)">◉ CAMERA VISION</button>
+  <button onclick="showPage('hologram',this)">◇ HOLOGRAM</button>
+  <button onclick="showPage('memory',this)">▤ MEMORY</button>
+  <button onclick="showPage('tasks',this)">⌘ TASK CENTER</button>
+  <button onclick="showPage('system',this)">⚙ SYSTEM</button>
+ </nav>
+</aside>
 
- <main>
-  <div class="topline">
-   <div>
-    <h1 id="pageTitle">COMMAND CENTER</h1>
-    <p class="muted" id="clock">SYSTEM INITIALIZING</p>
-   </div>
-   <span class="muted">PROJECT 001</span>
-  </div>
-
-  <section id="home">
-   <div class="core-wrap">
-    <div class="core" id="reactor"><div class="core-inner">J</div></div>
-    <div class="core-title">J.A.R.V.I.S.</div>
-    <div class="core-state" id="coreState">AWAITING COMMAND</div>
-    <p class="muted">JUST A RATHER VERY INTELLIGENT SYSTEM</p>
-    <button class="btn primary" onclick="startVoice()">🎙 ACTIVATE VOICE</button>
-   </div>
-
-   <div class="cards">
-    <div class="card"><div class="symbol">◎</div><h3>AI CORE</h3><p id="aiStatus">Awaiting backend</p></div>
-    <div class="card"><div class="symbol">◉</div><h3>VISION</h3><p id="visionStatus">Standby</p></div>
-    <div class="card"><div class="symbol">◈</div><h3>MEMORY</h3><p>Local storage</p></div>
-    <div class="card"><div class="symbol">⌕</div><h3>INTERNET</h3><p>Browser search ready</p></div>
-   </div>
-
-   <div class="panel">
-    <div class="panel-heading">ASSISTANT TERMINAL</div>
-    <div class="chat-log" id="chatLog">
-     <div class="message jarvis">Good evening. I am J.A.R.V.I.S. My interface is operational. My AI connection is awaiting configuration.</div>
-    </div>
-    <div class="chat-controls">
-     <input id="prompt" placeholder="Enter a command..." onkeydown="if(event.key==='Enter')sendMessage()">
-     <button class="btn primary" onclick="sendMessage()">SEND</button>
-    </div>
-    <div class="chat-controls">
-     <button class="btn" onclick="startVoice()">🎙 Speak</button>
-     <button class="btn" onclick="stopSpeaking()">■ Stop voice</button>
-    </div>
-   </div>
-  </section>
-
-  <section id="chat" hidden>
-   <div class="panel">
-    <div class="panel-heading">INTELLIGENT CONVERSATION</div>
-    <p class="muted">Talk with your assistant. The AI backend still needs to be connected.</p>
-    <div class="chat-log" id="chatLog2"></div>
-    <div class="chat-controls">
-     <input id="prompt2" placeholder="Ask JARVIS anything..." onkeydown="if(event.key==='Enter')sendMessage('prompt2','chatLog2')">
-     <button class="btn primary" onclick="sendMessage('prompt2','chatLog2')">SEND</button>
-    </div>
-   </div>
-  </section>
-
-  <section id="vision" hidden>
-   <div class="panel">
-    <div class="panel-heading">VISUAL RECOGNITION</div>
-    <p class="muted">Camera preview. Camera access requires your permission.</p>
-    <video id="camera" autoplay playsinline muted></video>
-    <div class="chat-controls">
-     <button class="btn primary" onclick="startCamera()">ACTIVATE CAMERA</button>
-     <button class="btn" onclick="stopCamera()">DISCONNECT</button>
-    </div>
-    <p class="muted" id="cameraStatus">Camera offline</p>
-   </div>
-  </section>
-
-  <section id="memory" hidden>
-   <div class="panel">
-    <div class="panel-heading">PERSONAL MEMORY DATABASE</div>
-    <p class="muted">Save notes locally in this browser. This is not yet synced to an AI backend.</p>
-    <div class="chat-controls">
-     <input id="memoryInput" placeholder="Add a memory...">
-     <button class="btn primary" onclick="addMemory()">SAVE</button>
-    </div>
-    <div id="memoryList"></div>
-   </div>
-  </section>
-
-  <section id="web" hidden>
-   <div class="panel">
-    <div class="panel-heading">WEB RESEARCH TERMINAL</div>
-    <p class="muted">Search the web using your browser.</p>
-    <div class="chat-controls">
-     <input id="searchInput" placeholder="What should I search?" onkeydown="if(event.key==='Enter')searchWeb()">
-     <button class="btn primary" onclick="searchWeb()">SEARCH</button>
-    </div>
-   </div>
-  </section>
-
-  <section id="apps" hidden>
-   <div class="panel">
-    <div class="panel-heading">EXTERNAL INTEGRATIONS</div>
-    <p class="muted">Integration setup and permissions will be added as each service is connected.</p>
-    <div class="tools">
-     <button class="btn" onclick="window.open('https://discord.com/developers/applications','_blank')">DISCORD DEVELOPER PORTAL</button>
-     <button class="btn" onclick="window.open('https://github.com','_blank')">GITHUB</button>
-     <button class="btn" onclick="window.open('https://supabase.com','_blank')">SUPABASE</button>
-     <button class="btn" onclick="window.open('https://platform.openai.com','_blank')">AI API SETUP</button>
-    </div>
-   </div>
-  </section>
-
-  <section id="system" hidden>
-   <div class="panel">
-    <div class="panel-heading">SYSTEM DIAGNOSTICS</div>
-    <div class="stat"><span>Interface</span><span>ONLINE</span></div>
-    <div class="stat"><span>AI backend</span><span id="backendStatus">NOT CONNECTED</span></div>
-    <div class="stat"><span>Voice recognition</span><span id="voiceStatus">CHECKING</span></div>
-    <div class="stat"><span>Camera</span><span>PERMISSION REQUIRED</span></div>
-    <div class="stat"><span>Memory</span><span>LOCAL</span></div>
-    <div class="stat"><span>Browser</span><span>AVAILABLE</span></div>
-   </div>
-  </section>
- </main>
-
- <aside class="right">
-  <div class="section-label">QUICK OPERATIONS</div>
+<main>
+<section class="page active" id="dashboard">
+ <h1>GOOD EVENING, OPERATOR.</h1>
+ <p class="small">ALL SYSTEMS ARE STANDING BY.</p>
+ <div class="grid">
   <div class="panel">
-   <div class="panel-heading">COMMANDS</div>
-   <div class="tools">
-    <button class="btn" onclick="startVoice()">🎙 Voice</button>
-    <button class="btn" onclick="showSection('vision')">◉ Vision</button>
-    <button class="btn" onclick="showSection('memory')">▤ Memory</button>
-    <button class="btn" onclick="showSection('web')">⌕ Search</button>
-   </div>
+   <h2>ARC REACTOR</h2>
+   <div class="reactor-wrap"><div class="reactor"><div class="core"></div></div></div>
+   <p class="small" style="text-align:center">ENERGY CORE // ONLINE</p>
   </div>
   <div class="panel">
-   <div class="panel-heading">CORE DIAGNOSTICS</div>
-   <div class="stat"><span>Interface</span><span>READY</span></div>
-   <div class="stat"><span>AI connection</span><span>WAITING</span></div>
-   <div class="stat"><span>Voice</span><span>READY*</span></div>
-   <div class="stat"><span>Memory</span><span>LOCAL</span></div>
+   <h2>JARVIS STATUS</h2>
+   <div class="stat">READY</div>
+   <p>Voice interface: <span id="voiceStatus">Available where supported</span></p>
+   <p>Camera: <span id="cameraStatus">Standby</span></p>
+   <p>AI backend: <span id="aiStatus">Not connected</span></p>
+   <button onclick="showPage('assistant')">OPEN ASSISTANT</button>
   </div>
   <div class="panel">
-   <div class="panel-heading">ABOUT</div>
-   <p class="muted">J.A.R.V.I.S.</p>
-   <p class="muted">Personal intelligence platform developed by UrfavLabs.</p>
-   <p class="muted">Version 2.0 UI</p>
+   <h2>QUICK ACCESS</h2>
+   <p><button onclick="openApp('https://www.youtube.com')">OPEN YOUTUBE</button></p>
+   <p><button onclick="openApp('https://discord.com/app')">OPEN DISCORD</button></p>
+   <p><button onclick="showPage('vision')">ACTIVATE CAMERA</button></p>
+   <p><button onclick="showPage('hologram')">HOLOGRAM WORKSPACE</button></p>
   </div>
- </aside>
+ </div>
+</section>
+
+<section class="page" id="assistant">
+ <h1>AI ASSISTANT</h1>
+ <div class="panel">
+  <div class="chatlog" id="chatlog">
+   <div class="msg">J.A.R.V.I.S.: Good evening. My interface is online. My AI brain requires a secure backend connection.</div>
+  </div>
+  <input id="chatInput" placeholder="Speak or type a command..." onkeydown="if(event.key==='Enter')sendMessage()">
+  <p><button onclick="sendMessage()">SEND COMMAND</button>
+  <button onclick="startListening()">🎙 VOICE INPUT</button>
+  <button onclick="stopSpeaking()">STOP SPEAKING</button></p>
+  <p class="small">AI responses require your private backend at /api/chat.</p>
+ </div>
+</section>
+
+<section class="page" id="apps">
+ <h1>APP UNIVERSE</h1>
+ <p class="small">YOUR DIGITAL ENVIRONMENT.</p>
+ <div class="apps">
+  <a class="app" href="https://www.youtube.com" target="_blank"><span>▶</span>YouTube</a>
+  <a class="app" href="https://discord.com/app" target="_blank"><span>◉</span>Discord</a>
+  <a class="app" href="https://open.spotify.com" target="_blank"><span>♫</span>Spotify</a>
+  <a class="app" href="https://www.google.com" target="_blank"><span>◎</span>Google</a>
+  <a class="app" href="https://mail.google.com" target="_blank"><span>✉</span>Gmail</a>
+  <a class="app" href="https://calendar.google.com" target="_blank"><span>▦</span>Calendar</a>
+  <a class="app" href="https://github.com" target="_blank"><span>⌘</span>GitHub</a>
+  <a class="app" href="https://www.roblox.com" target="_blank"><span>◇</span>Roblox</a>
+  <a class="app" href="https://www.playstation.com" target="_blank"><span>△</span>PlayStation</a>
+  <a class="app" href="https://www.twitch.tv" target="_blank"><span>▣</span>Twitch</a>
+  <a class="app" href="https://www.reddit.com" target="_blank"><span>◉</span>Reddit</a>
+  <a class="app" href="https://drive.google.com" target="_blank"><span>▤</span>Drive</a>
+ </div>
+ <div class="panel" style="margin-top:15px">
+  <h2>ADD CUSTOM APP</h2>
+  <input id="appName" placeholder="App name">
+  <input id="appUrl" placeholder="https://example.com" style="margin-top:8px">
+  <button onclick="addApp()" style="margin-top:8px">ADD TO LAUNCHER</button>
+  <div id="customApps" class="apps" style="margin-top:12px"></div>
+ </div>
+</section>
+
+<section class="page" id="vision">
+ <h1>CAMERA VISION</h1>
+ <p class="small">LIVE OPTICAL INPUT // USER PERMISSION REQUIRED</p>
+ <div class="panel">
+  <div class="camera-box" id="cameraBox">
+   <span id="cameraMessage">CAMERA OFFLINE</span>
+   <div class="scanline"></div>
+   <video id="camera" autoplay playsinline muted style="display:none"></video>
+  </div>
+  <p>
+   <button onclick="startCamera()">ACTIVATE CAMERA</button>
+   <button onclick="stopCamera()">DISABLE CAMERA</button>
+   <button onclick="analyzeCamera()">ANALYZE WHAT I SEE</button>
+  </p>
+  <div class="panel">
+   <h2>VISION ANALYSIS</h2>
+   <div id="visionResult" class="small">Awaiting camera input.</div>
+  </div>
+  <p class="small">The camera preview works in a supported browser. AI image analysis requires a secure /api/vision backend. Nothing is uploaded by this page until you press Analyze.</p>
+ </div>
+</section>
+
+<section class="page" id="hologram">
+ <h1>HOLOGRAPHIC WORKSPACE</h1>
+ <div class="holo-stage">
+  <div class="holo-ring"></div><div class="holo-ring two"></div>
+  <div class="holo-object" id="holoObject">◈</div>
+  <div class="holo-label">STARK HOLOGRAPHIC DISPLAY</div>
+ </div>
+ <div class="panel" style="margin-top:14px">
+  <h2>HOLOGRAM CONTROLS</h2>
+  <input id="holoText" placeholder="Enter a hologram label or message">
+  <button onclick="updateHologram()" style="margin-top:8px">UPDATE DISPLAY</button>
+  <button onclick="cycleHologram()" style="margin-top:8px">CHANGE PROJECTION</button>
+  <p class="small">Screen-based holographic simulation. Physical projection requires separate hardware.</p>
+ </div>
+</section>
+
+<section class="page" id="memory">
+ <h1>MEMORY CORE</h1>
+ <div class="panel">
+  <h2>PERSONAL NOTES</h2>
+  <textarea id="memoryInput" placeholder="Tell JARVIS something to remember..."></textarea>
+  <button onclick="saveMemory()" style="margin-top:8px">SAVE MEMORY</button>
+  <div id="memoryList"></div>
+ </div>
+</section>
+
+<section class="page" id="tasks">
+ <h1>TASK CENTER</h1>
+ <div class="panel">
+  <h2>MISSION CONTROL</h2>
+  <input id="taskInput" placeholder="Enter a task">
+  <button onclick="addTask()" style="margin-top:8px">ADD TASK</button>
+  <div id="taskList"></div>
+ </div>
+</section>
+
+<section class="page" id="system">
+ <h1>SYSTEM CONFIGURATION</h1>
+ <div class="grid">
+  <div class="panel"><h2>INTERFACE</h2><p>STARK COMMAND 3.0</p><p>Theme: Arc Reactor Blue</p></div>
+  <div class="panel"><h2>CONNECTIONS</h2><p>AI backend: Not connected</p><p>Discord API: Not connected</p><p>Vision API: Not connected</p></div>
+  <div class="panel"><h2>PRIVACY</h2><p>Camera starts only after permission.</p><p>Never enter passwords or API keys here.</p></div>
+ </div>
+</section>
+<footer>J.A.R.V.I.S. // STARK COMMAND // URFAVLABS</footer>
+</main>
 </div>
 
-<footer>URFAVLABS © 2026 · J.A.R.V.I.S. PROJECT 001</footer>
-
 <script>
-const $ = id => document.getElementById(id);
+let cameraStream=null;
+let recognition=null;
+let hologramMode=0;
 
-function showSection(name){
- ['home','chat','vision','memory','web','apps','system'].forEach(id=>{
-  $(id).hidden = id !== name;
- });
- $('pageTitle').textContent = name.toUpperCase() === 'HOME' ? 'COMMAND CENTER' : name.toUpperCase();
- document.querySelectorAll('.nav').forEach(b=>b.classList.remove('active'));
- const buttons = [...document.querySelectorAll('.nav')];
- const index = ['home','chat','vision','memory','web','apps','system'].indexOf(name);
- if(buttons[index]) buttons[index].classList.add('active');
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ if(btn)btn.classList.add('active');
 }
 
-function addMessage(text,type,log='chatLog'){
+function openApp(url){window.open(url,'_blank','noopener')}
+
+function addApp(){
+ const name=document.getElementById('appName').value.trim();
+ let url=document.getElementById('appUrl').value.trim();
+ if(!name||!url)return alert('Enter an app name and website.');
+ if(!/^https:\/\//i.test(url))return alert('Use a secure https:// website address.');
+ const a=document.createElement('a');
+ a.className='app';a.href=url;a.target='_blank';a.rel='noopener';
+ a.textContent=name;
+ document.getElementById('customApps').appendChild(a);
+ document.getElementById('appName').value='';
+ document.getElementById('appUrl').value='';
+}
+
+function addChat(who,msg){
  const el=document.createElement('div');
- el.className='message '+type;
- el.textContent=text;
- $(log).appendChild(el);
- $(log).scrollTop=$(log).scrollHeight;
+ el.className='msg'+(who==='YOU'?' user':'');
+ el.textContent=who+': '+msg;
+ const log=document.getElementById('chatlog');
+ log.appendChild(el);log.scrollTop=log.scrollHeight;
 }
 
-async function sendMessage(inputId='prompt',log='chatLog'){
- const input=$(inputId);
- const value=input.value.trim();
- if(!value)return;
- addMessage(value,'user',log);
- input.value='';
- $('coreState').textContent='PROCESSING REQUEST';
- try{
-  const response=await fetch('/api/chat',{
-   method:'POST',
-   headers:{'Content-Type':'application/json'},
-   body:JSON.stringify({message:value})
-  });
-  if(!response.ok)throw new Error('Backend unavailable');
-  const data=await response.json();
-  const answer=data.reply || 'No response received.';
-  addMessage(answer,'jarvis',log);
-  speak(answer);
-  $('aiStatus').textContent='Connected';
- }catch(error){
-  addMessage('My AI backend has not been connected yet. The interface is working, but I cannot process intelligent requests until the secure AI server is installed.','jarvis',log);
-  $('coreState').textContent='BACKEND REQUIRED';
- }
-}
-
-let recognition;
-const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(SpeechRecognition){
- recognition=new SpeechRecognition();
- recognition.lang='en-US';
- recognition.continuous=false;
- recognition.interimResults=false;
- recognition.onstart=()=>{$('coreState').textContent='LISTENING';$('reactor').classList.add('listening')};
- recognition.onend=()=>{$('reactor').classList.remove('listening');$('coreState').textContent='AWAITING COMMAND'};
- recognition.onresult=e=>{
-  $('prompt').value=e.results[0][0].transcript;
-  sendMessage();
- };
- $('voiceStatus').textContent='SUPPORTED';
-}else{
- $('voiceStatus').textContent='UNAVAILABLE';
-}
-function startVoice(){
- if(!recognition){alert('Voice recognition is not supported by this browser. Try a supported browser.');return;}
- recognition.start();
-}
 function speak(text){
  if(!('speechSynthesis' in window))return;
  speechSynthesis.cancel();
  const utterance=new SpeechSynthesisUtterance(text);
- utterance.lang='en-GB';
- utterance.rate=.95;
- utterance.onstart=()=>{$('reactor').classList.add('speaking');$('coreState').textContent='SPEAKING'};
- utterance.onend=()=>{$('reactor').classList.remove('speaking');$('coreState').textContent='AWAITING COMMAND'};
+ utterance.rate=1;utterance.pitch=0.95;
  speechSynthesis.speak(utterance);
 }
-function stopSpeaking(){speechSynthesis.cancel();}
+function stopSpeaking(){if('speechSynthesis'in window)speechSynthesis.cancel()}
 
-let stream;
+async function sendMessage(){
+ const input=document.getElementById('chatInput');
+ const message=input.value.trim();if(!message)return;
+ input.value='';addChat('YOU',message);
+ try{
+  const response=await fetch('/api/chat',{
+   method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({message})
+  });
+  if(!response.ok)throw new Error('Backend unavailable');
+  const data=await response.json();
+  const reply=data.reply||'I did not receive a response.';
+  addChat('J.A.R.V.I.S.',reply);speak(reply);
+ }catch(e){
+  const reply='My AI backend is not connected yet. My interface is online, but I need my secure AI connection to answer that.';
+  addChat('J.A.R.V.I.S.',reply);speak(reply);
+ }
+}
+
+function startListening(){
+ const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!Speech){alert('Voice recognition is not supported in this browser.');return}
+ recognition=new Speech();recognition.lang='en-US';
+ recognition.onresult=e=>{
+  document.getElementById('chatInput').value=e.results[0][0].transcript;
+  sendMessage();
+ };
+ recognition.onerror=()=>addChat('SYSTEM','Voice recognition could not start.');
+ recognition.start();
+}
+
 async function startCamera(){
  try{
-  stream=await navigator.mediaDevices.getUserMedia({video:true,audio:false});
-  $('camera').srcObject=stream;
-  $('cameraStatus').textContent='Camera connected. Visual AI analysis is not yet configured.';
-  $('visionStatus').textContent='Camera active';
- }catch(e){$('cameraStatus').textContent='Camera permission denied or unavailable.';}
+  cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});
+  const video=document.getElementById('camera');
+  video.srcObject=cameraStream;video.style.display='block';
+  document.getElementById('cameraMessage').style.display='none';
+  document.getElementById('cameraStatus').textContent='ACTIVE';
+ }catch(e){alert('Camera permission was denied or the camera is unavailable.')}
 }
 function stopCamera(){
- if(stream)stream.getTracks().forEach(t=>t.stop());
- $('camera').srcObject=null;
- $('cameraStatus').textContent='Camera offline';
- $('visionStatus').textContent='Standby';
+ if(cameraStream)cameraStream.getTracks().forEach(t=>t.stop());
+ cameraStream=null;
+ const video=document.getElementById('camera');
+ video.srcObject=null;video.style.display='none';
+ document.getElementById('cameraMessage').style.display='block';
+ document.getElementById('cameraStatus').textContent='Standby';
 }
 
-function addMemory(){
- const input=$('memoryInput');
- const value=input.value.trim();
- if(!value)return;
- const memories=JSON.parse(localStorage.getItem('jarvis_memories')||'[]');
- memories.push(value);
- localStorage.setItem('jarvis_memories',JSON.stringify(memories));
- input.value='';
- renderMemories();
+async function analyzeCamera(){
+ const video=document.getElementById('camera');
+ if(!cameraStream||!video.videoWidth){alert('Activate the camera first.');return}
+ const canvas=document.createElement('canvas');
+ canvas.width=video.videoWidth;canvas.height=video.videoHeight;
+ canvas.getContext('2d').drawImage(video,0,0);
+ const image=canvas.toDataURL('image/jpeg',0.75);
+ document.getElementById('visionResult').textContent='Analyzing image...';
+ try{
+  const response=await fetch('/api/vision',{
+   method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({image})
+  });
+  if(!response.ok)throw new Error('Vision backend unavailable');
+  const data=await response.json();
+  document.getElementById('visionResult').textContent=data.description||'No description returned.';
+  speak(data.description||'Analysis complete.');
+ }catch(e){
+  document.getElementById('visionResult').textContent='Camera is working, but AI vision is not connected. A secure vision backend is required to understand the image.';
+ }
 }
-function renderMemories(){
- const list=$('memoryList');
- list.replaceChildren();
- const memories=JSON.parse(localStorage.getItem('jarvis_memories')||'[]');
- memories.forEach((memory,index)=>{
-  const row=document.createElement('div');
-  row.className='stat';
-  const label=document.createElement('span');
-  label.textContent=memory;
-  const del=document.createElement('button');
-  del.className='btn';
-  del.textContent='DELETE';
-  del.onclick=()=>{
-   const items=JSON.parse(localStorage.getItem('jarvis_memories')||'[]');
-   items.splice(index,1);
-   localStorage.setItem('jarvis_memories',JSON.stringify(items));
-   renderMemories();
-  };
-  row.append(label,del);
-  list.appendChild(row);
+
+function updateHologram(){
+ const value=document.getElementById('holoText').value.trim();
+ if(value)document.getElementById('holoObject').textContent=value.slice(0,18);
+}
+function cycleHologram(){
+ const symbols=['◈','⬡','◎','◇','✧','△'];
+ hologramMode=(hologramMode+1)%symbols.length;
+ document.getElementById('holoObject').textContent=symbols[hologramMode];
+}
+
+function saveMemory(){
+ const value=document.getElementById('memoryInput').value.trim();if(!value)return;
+ const items=JSON.parse(localStorage.getItem('jarvisMemory')||'[]');
+ items.push(value);localStorage.setItem('jarvisMemory',JSON.stringify(items));
+ document.getElementById('memoryInput').value='';renderMemory();
+}
+function renderMemory(){
+ const items=JSON.parse(localStorage.getItem('jarvisMemory')||'[]');
+ const list=document.getElementById('memoryList');list.innerHTML='';
+ items.forEach((item,i)=>{
+  const p=document.createElement('p');p.className='msg';p.textContent=item+' ';
+  const b=document.createElement('button');b.textContent='DELETE';
+  b.onclick=()=>{items.splice(i,1);localStorage.setItem('jarvisMemory',JSON.stringify(items));renderMemory()};
+  p.appendChild(b);list.appendChild(p);
  });
 }
-function searchWeb(){
- const q=$('searchInput').value.trim();
- if(q)window.open('https://www.google.com/search?q='+encodeURIComponent(q),'_blank');
+function addTask(){
+ const value=document.getElementById('taskInput').value.trim();if(!value)return;
+ const items=JSON.parse(localStorage.getItem('jarvisTasks')||'[]');
+ items.push(value);localStorage.setItem('jarvisTasks',JSON.stringify(items));
+ document.getElementById('taskInput').value='';renderTasks();
 }
-function updateClock(){
- $('clock').textContent=new Date().toLocaleString();
+function renderTasks(){
+ const items=JSON.parse(localStorage.getItem('jarvisTasks')||'[]');
+ const list=document.getElementById('taskList');list.innerHTML='';
+ items.forEach((item,i)=>{
+  const p=document.createElement('p');p.className='msg';p.textContent=item+' ';
+  const b=document.createElement('button');b.textContent='COMPLETE';
+  b.onclick=()=>{items.splice(i,1);localStorage.setItem('jarvisTasks',JSON.stringify(items));renderTasks()};
+  p.appendChild(b);list.appendChild(p);
+ });
 }
-updateClock();
-setInterval(updateClock,1000);
-renderMemories();
+renderMemory();renderTasks();
 </script>
 </body>
 </html>
