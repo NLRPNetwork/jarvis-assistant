@@ -2,153 +2,419 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>J.A.R.V.I.S.</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: #030811;
-      color: #d9efff;
-      font-family: Arial, sans-serif;
-      min-height: 100vh;
-    }
-    header {
-      padding: 22px;
-      display: flex;
-      justify-content: space-between;
-      border-bottom: 1px solid #123b58;
-    }
-    .brand {
-      color: #48caff;
-      letter-spacing: 5px;
-      font-size: 20px;
-      font-weight: bold;
-    }
-    .status { color: #55e5ae; font-size: 12px; }
-    main {
-      max-width: 950px;
-      margin: auto;
-      padding: 35px 20px;
-      text-align: center;
-    }
-    .core {
-      width: 210px;
-      height: 210px;
-      margin: 35px auto;
-      border: 2px solid #168bd4;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      box-shadow: 0 0 35px #087bb966,
-                  inset 0 0 35px #087bb966;
-      animation: pulse 3s infinite;
-    }
-    .core-inner {
-      width: 135px;
-      height: 135px;
-      border: 2px solid #54cfff;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      color: #69d7ff;
-      font-size: 34px;
-    }
-    @keyframes pulse {
-      50% { box-shadow: 0 0 65px #168bd488,
-                   inset 0 0 45px #168bd488; }
-    }
-    h1 { letter-spacing: 6px; font-size: 25px; }
-    .subtitle { color: #648ba5; font-size: 12px; }
-    .panel {
-      border: 1px solid #123b58;
-      background: #071421;
-      border-radius: 12px;
-      padding: 18px;
-      margin-top: 25px;
-      text-align: left;
-    }
-    .panel h3 {
-      color: #53caff;
-      font-size: 12px;
-      letter-spacing: 2px;
-    }
-    .chat {
-      display: flex;
-      gap: 8px;
-      margin-top: 15px;
-    }
-    input {
-      min-width: 0;
-      flex: 1;
-      padding: 13px;
-      border-radius: 7px;
-      border: 1px solid #164a6a;
-      background: #030b14;
-      color: white;
-    }
-    button {
-      background: #087bb9;
-      border: 0;
-      color: white;
-      padding: 12px 17px;
-      border-radius: 7px;
-    }
-    #response { color: #9fc8df; font-size: 14px; }
-    footer {
-      color: #42647a;
-      font-size: 11px;
-      margin-top: 35px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#030711">
+<title>J.A.R.V.I.S. | UrfavLabs</title>
+
+<style>
+:root {
+  --blue:#28baff;
+  --cyan:#80eaff;
+  --bg:#030711;
+  --panel:#091525;
+  --line:#174568;
+  --muted:#7395ad;
+}
+*{box-sizing:border-box}
+body {
+ margin:0;background:var(--bg);color:#e3f5ff;
+ font-family:Arial,sans-serif;min-height:100vh;
+}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+header {
+ height:65px;padding:0 22px;
+ display:flex;align-items:center;justify-content:space-between;
+ border-bottom:1px solid var(--line);
+ background:#050d19;
+ position:sticky;top:0;z-index:5;
+}
+.brand{font-size:20px;letter-spacing:4px;color:var(--cyan);font-weight:bold}
+.brand small{display:block;font-size:9px;letter-spacing:2px;color:var(--muted);margin-top:5px}
+.status{font-size:10px;color:#54e8ac;letter-spacing:1px}
+.layout{display:grid;grid-template-columns:210px 1fr 260px;min-height:calc(100vh - 65px)}
+.sidebar{padding:20px 12px;border-right:1px solid var(--line)}
+.right{padding:20px 12px;border-left:1px solid var(--line)}
+.section-label{font-size:10px;letter-spacing:2px;color:var(--muted);margin:15px 10px}
+.nav {
+ display:flex;align-items:center;gap:12px;width:100%;
+ background:transparent;border:1px solid transparent;
+ color:#a9c5d8;padding:13px 12px;border-radius:8px;
+ text-align:left;margin-bottom:5px;font-size:12px;
+}
+.nav:hover,.nav.active{background:#0b2034;border-color:#15527c;color:var(--cyan)}
+main{padding:25px;max-width:1100px;width:100%;margin:auto}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px}
+h1{font-size:20px;letter-spacing:3px;margin:0}
+.muted{color:var(--muted);font-size:11px}
+.core-wrap{text-align:center;padding:25px 0}
+.core {
+ width:210px;height:210px;border:1px solid #168ed2;
+ border-radius:50%;margin:auto;display:grid;place-items:center;
+ position:relative;
+ background:radial-gradient(circle,#0b3558 0%,#07182a 48%,#030711 72%);
+ box-shadow:0 0 35px #008bd955,inset 0 0 35px #008bd933;
+ animation:pulse 4s infinite;
+}
+.core:before,.core:after{
+ content:"";position:absolute;border:1px dashed #40bfff88;border-radius:50%;
+}
+.core:before{inset:12px;animation:spin 20s linear infinite}
+.core:after{inset:29px;border-style:solid;border-color:#168bd966;animation:spin 12s linear infinite reverse}
+.core-inner{font-size:48px;color:#8deaff;text-shadow:0 0 25px #16baff}
+@keyframes pulse{50%{box-shadow:0 0 65px #008bd988,inset 0 0 55px #008bd944}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.core.listening{box-shadow:0 0 85px #16cfff,inset 0 0 50px #16cfff}
+.core.speaking{box-shadow:0 0 85px #1bffad,inset 0 0 50px #1bffad}
+.core-title{letter-spacing:5px;font-size:17px;margin-top:20px}
+.core-state{font-size:10px;color:var(--cyan);letter-spacing:3px;margin-top:8px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0}
+.card,.panel{
+ background:linear-gradient(145deg,#0b1b2d,#07111e);
+ border:1px solid var(--line);border-radius:10px;padding:15px;
+}
+.card .symbol{font-size:22px;color:var(--cyan)}
+.card h3{font-size:10px;letter-spacing:1px;margin:12px 0 5px}
+.card p{font-size:10px;color:var(--muted);margin:0}
+.panel{margin-top:15px}
+.panel-heading{font-size:11px;letter-spacing:2px;color:var(--cyan);margin-bottom:15px}
+.chat-log{height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.message{padding:11px 13px;border-radius:8px;font-size:12px;line-height:1.6;max-width:90%;white-space:pre-wrap}
+.jarvis{background:#10273b;border:1px solid #174568;align-self:flex-start}
+.user{background:#0b4266;align-self:flex-end}
+.chat-controls{display:flex;gap:8px;margin-top:13px}
+input {
+ min-width:0;flex:1;background:#030c17;border:1px solid #205174;
+ color:white;padding:13px;border-radius:7px;outline:none;
+}
+.btn {
+ border:1px solid #218ec8;background:#0b3553;
+ color:#9eeaff;padding:11px 14px;border-radius:7px;
+ font-size:11px;
+}
+.btn:hover{background:#14537a}
+.btn.primary{background:#087bb9;color:white}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tools button{width:100%;text-align:left}
+.stat{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #15324b;font-size:11px}
+.stat span:last-child{color:#55dfb1}
+video{width:100%;border-radius:8px;background:#02060b;max-height:230px}
+footer{text-align:center;color:#41647c;font-size:9px;letter-spacing:2px;padding:25px}
+.mobile-menu{display:none}
+@media(max-width:850px){
+ .layout{grid-template-columns:1fr}
+ .sidebar{display:flex;overflow-x:auto;padding:8px;border-right:0;border-bottom:1px solid var(--line)}
+ .sidebar .section-label{display:none}
+ .nav{white-space:nowrap;width:auto;margin:0 3px}
+ .right{border:0;padding:10px 20px}
+ .cards{grid-template-columns:repeat(2,1fr)}
+ main{padding:17px}
+}
+</style>
 </head>
+
 <body>
-  <header>
-    <div class="brand">J.A.R.V.I.S.</div>
-    <div class="status">● SYSTEM ONLINE</div>
-  </header>
+<header>
+ <div class="brand">J.A.R.V.I.S.<small>URFAVLABS INTELLIGENCE SYSTEM</small></div>
+ <div class="status">● INTERFACE ONLINE</div>
+</header>
 
-  <main>
-    <div class="subtitle">JUST A RATHER VERY INTELLIGENT SYSTEM</div>
-    <div class="core">
-      <div class="core-inner">J</div>
+<div class="layout">
+ <aside class="sidebar">
+  <div class="section-label">MAIN SYSTEM</div>
+  <button class="nav active" onclick="showSection('home')">◈ Dashboard</button>
+  <button class="nav" onclick="showSection('chat')">◎ AI Assistant</button>
+  <button class="nav" onclick="showSection('vision')">◉ Vision</button>
+  <button class="nav" onclick="showSection('memory')">▤ Memory</button>
+  <div class="section-label">OPERATIONS</div>
+  <button class="nav" onclick="showSection('web')">⌕ Web Search</button>
+  <button class="nav" onclick="showSection('apps')">▦ Integrations</button>
+  <button class="nav" onclick="showSection('system')">⚙ System</button>
+ </aside>
+
+ <main>
+  <div class="topline">
+   <div>
+    <h1 id="pageTitle">COMMAND CENTER</h1>
+    <p class="muted" id="clock">SYSTEM INITIALIZING</p>
+   </div>
+   <span class="muted">PROJECT 001</span>
+  </div>
+
+  <section id="home">
+   <div class="core-wrap">
+    <div class="core" id="reactor"><div class="core-inner">J</div></div>
+    <div class="core-title">J.A.R.V.I.S.</div>
+    <div class="core-state" id="coreState">AWAITING COMMAND</div>
+    <p class="muted">JUST A RATHER VERY INTELLIGENT SYSTEM</p>
+    <button class="btn primary" onclick="startVoice()">🎙 ACTIVATE VOICE</button>
+   </div>
+
+   <div class="cards">
+    <div class="card"><div class="symbol">◎</div><h3>AI CORE</h3><p id="aiStatus">Awaiting backend</p></div>
+    <div class="card"><div class="symbol">◉</div><h3>VISION</h3><p id="visionStatus">Standby</p></div>
+    <div class="card"><div class="symbol">◈</div><h3>MEMORY</h3><p>Local storage</p></div>
+    <div class="card"><div class="symbol">⌕</div><h3>INTERNET</h3><p>Browser search ready</p></div>
+   </div>
+
+   <div class="panel">
+    <div class="panel-heading">ASSISTANT TERMINAL</div>
+    <div class="chat-log" id="chatLog">
+     <div class="message jarvis">Good evening. I am J.A.R.V.I.S. My interface is operational. My AI connection is awaiting configuration.</div>
     </div>
+    <div class="chat-controls">
+     <input id="prompt" placeholder="Enter a command..." onkeydown="if(event.key==='Enter')sendMessage()">
+     <button class="btn primary" onclick="sendMessage()">SEND</button>
+    </div>
+    <div class="chat-controls">
+     <button class="btn" onclick="startVoice()">🎙 Speak</button>
+     <button class="btn" onclick="stopSpeaking()">■ Stop voice</button>
+    </div>
+   </div>
+  </section>
 
-    <h1>GOOD EVENING</h1>
-    <p class="subtitle">HOW MAY I ASSIST YOU?</p>
+  <section id="chat" hidden>
+   <div class="panel">
+    <div class="panel-heading">INTELLIGENT CONVERSATION</div>
+    <p class="muted">Talk with your assistant. The AI backend still needs to be connected.</p>
+    <div class="chat-log" id="chatLog2"></div>
+    <div class="chat-controls">
+     <input id="prompt2" placeholder="Ask JARVIS anything..." onkeydown="if(event.key==='Enter')sendMessage('prompt2','chatLog2')">
+     <button class="btn primary" onclick="sendMessage('prompt2','chatLog2')">SEND</button>
+    </div>
+   </div>
+  </section>
 
-    <section class="panel">
-      <h3>ASSISTANT TERMINAL</h3>
-      <p id="response">JARVIS interface initialized. Awaiting input.</p>
-      <div class="chat">
-        <input id="command" placeholder="Talk to JARVIS...">
-        <button onclick="send()">SEND</button>
-      </div>
-    </section>
+  <section id="vision" hidden>
+   <div class="panel">
+    <div class="panel-heading">VISUAL RECOGNITION</div>
+    <p class="muted">Camera preview. Camera access requires your permission.</p>
+    <video id="camera" autoplay playsinline muted></video>
+    <div class="chat-controls">
+     <button class="btn primary" onclick="startCamera()">ACTIVATE CAMERA</button>
+     <button class="btn" onclick="stopCamera()">DISCONNECT</button>
+    </div>
+    <p class="muted" id="cameraStatus">Camera offline</p>
+   </div>
+  </section>
 
-    <section class="panel">
-      <h3>SYSTEM MODULES</h3>
-      <p>VOICE SYSTEM · INITIALIZING</p>
-      <p>VISION SYSTEM · STANDBY</p>
-      <p>MEMORY CORE · STANDBY</p>
-      <p>INTERNET ACCESS · STANDBY</p>
-      <p>INTEGRATIONS · STANDBY</p>
-    </section>
+  <section id="memory" hidden>
+   <div class="panel">
+    <div class="panel-heading">PERSONAL MEMORY DATABASE</div>
+    <p class="muted">Save notes locally in this browser. This is not yet synced to an AI backend.</p>
+    <div class="chat-controls">
+     <input id="memoryInput" placeholder="Add a memory...">
+     <button class="btn primary" onclick="addMemory()">SAVE</button>
+    </div>
+    <div id="memoryList"></div>
+   </div>
+  </section>
 
-    <footer>J.A.R.V.I.S. PROJECT 001 · STARK INDUSTRIES</footer>
-  </main>
+  <section id="web" hidden>
+   <div class="panel">
+    <div class="panel-heading">WEB RESEARCH TERMINAL</div>
+    <p class="muted">Search the web using your browser.</p>
+    <div class="chat-controls">
+     <input id="searchInput" placeholder="What should I search?" onkeydown="if(event.key==='Enter')searchWeb()">
+     <button class="btn primary" onclick="searchWeb()">SEARCH</button>
+    </div>
+   </div>
+  </section>
 
-  <script>
-    function send() {
-      const input = document.getElementById("command");
-      const response = document.getElementById("response");
-      if (!input.value.trim()) return;
-      response.textContent =
-        "Command received: " + input.value +
-        ". AI connection is not configured yet.";
-      input.value = "";
-    }
-  </script>
+  <section id="apps" hidden>
+   <div class="panel">
+    <div class="panel-heading">EXTERNAL INTEGRATIONS</div>
+    <p class="muted">Integration setup and permissions will be added as each service is connected.</p>
+    <div class="tools">
+     <button class="btn" onclick="window.open('https://discord.com/developers/applications','_blank')">DISCORD DEVELOPER PORTAL</button>
+     <button class="btn" onclick="window.open('https://github.com','_blank')">GITHUB</button>
+     <button class="btn" onclick="window.open('https://supabase.com','_blank')">SUPABASE</button>
+     <button class="btn" onclick="window.open('https://platform.openai.com','_blank')">AI API SETUP</button>
+    </div>
+   </div>
+  </section>
+
+  <section id="system" hidden>
+   <div class="panel">
+    <div class="panel-heading">SYSTEM DIAGNOSTICS</div>
+    <div class="stat"><span>Interface</span><span>ONLINE</span></div>
+    <div class="stat"><span>AI backend</span><span id="backendStatus">NOT CONNECTED</span></div>
+    <div class="stat"><span>Voice recognition</span><span id="voiceStatus">CHECKING</span></div>
+    <div class="stat"><span>Camera</span><span>PERMISSION REQUIRED</span></div>
+    <div class="stat"><span>Memory</span><span>LOCAL</span></div>
+    <div class="stat"><span>Browser</span><span>AVAILABLE</span></div>
+   </div>
+  </section>
+ </main>
+
+ <aside class="right">
+  <div class="section-label">QUICK OPERATIONS</div>
+  <div class="panel">
+   <div class="panel-heading">COMMANDS</div>
+   <div class="tools">
+    <button class="btn" onclick="startVoice()">🎙 Voice</button>
+    <button class="btn" onclick="showSection('vision')">◉ Vision</button>
+    <button class="btn" onclick="showSection('memory')">▤ Memory</button>
+    <button class="btn" onclick="showSection('web')">⌕ Search</button>
+   </div>
+  </div>
+  <div class="panel">
+   <div class="panel-heading">CORE DIAGNOSTICS</div>
+   <div class="stat"><span>Interface</span><span>READY</span></div>
+   <div class="stat"><span>AI connection</span><span>WAITING</span></div>
+   <div class="stat"><span>Voice</span><span>READY*</span></div>
+   <div class="stat"><span>Memory</span><span>LOCAL</span></div>
+  </div>
+  <div class="panel">
+   <div class="panel-heading">ABOUT</div>
+   <p class="muted">J.A.R.V.I.S.</p>
+   <p class="muted">Personal intelligence platform developed by UrfavLabs.</p>
+   <p class="muted">Version 2.0 UI</p>
+  </div>
+ </aside>
+</div>
+
+<footer>URFAVLABS © 2026 · J.A.R.V.I.S. PROJECT 001</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+
+function showSection(name){
+ ['home','chat','vision','memory','web','apps','system'].forEach(id=>{
+  $(id).hidden = id !== name;
+ });
+ $('pageTitle').textContent = name.toUpperCase() === 'HOME' ? 'COMMAND CENTER' : name.toUpperCase();
+ document.querySelectorAll('.nav').forEach(b=>b.classList.remove('active'));
+ const buttons = [...document.querySelectorAll('.nav')];
+ const index = ['home','chat','vision','memory','web','apps','system'].indexOf(name);
+ if(buttons[index]) buttons[index].classList.add('active');
+}
+
+function addMessage(text,type,log='chatLog'){
+ const el=document.createElement('div');
+ el.className='message '+type;
+ el.textContent=text;
+ $(log).appendChild(el);
+ $(log).scrollTop=$(log).scrollHeight;
+}
+
+async function sendMessage(inputId='prompt',log='chatLog'){
+ const input=$(inputId);
+ const value=input.value.trim();
+ if(!value)return;
+ addMessage(value,'user',log);
+ input.value='';
+ $('coreState').textContent='PROCESSING REQUEST';
+ try{
+  const response=await fetch('/api/chat',{
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({message:value})
+  });
+  if(!response.ok)throw new Error('Backend unavailable');
+  const data=await response.json();
+  const answer=data.reply || 'No response received.';
+  addMessage(answer,'jarvis',log);
+  speak(answer);
+  $('aiStatus').textContent='Connected';
+ }catch(error){
+  addMessage('My AI backend has not been connected yet. The interface is working, but I cannot process intelligent requests until the secure AI server is installed.','jarvis',log);
+  $('coreState').textContent='BACKEND REQUIRED';
+ }
+}
+
+let recognition;
+const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SpeechRecognition){
+ recognition=new SpeechRecognition();
+ recognition.lang='en-US';
+ recognition.continuous=false;
+ recognition.interimResults=false;
+ recognition.onstart=()=>{$('coreState').textContent='LISTENING';$('reactor').classList.add('listening')};
+ recognition.onend=()=>{$('reactor').classList.remove('listening');$('coreState').textContent='AWAITING COMMAND'};
+ recognition.onresult=e=>{
+  $('prompt').value=e.results[0][0].transcript;
+  sendMessage();
+ };
+ $('voiceStatus').textContent='SUPPORTED';
+}else{
+ $('voiceStatus').textContent='UNAVAILABLE';
+}
+function startVoice(){
+ if(!recognition){alert('Voice recognition is not supported by this browser. Try a supported browser.');return;}
+ recognition.start();
+}
+function speak(text){
+ if(!('speechSynthesis' in window))return;
+ speechSynthesis.cancel();
+ const utterance=new SpeechSynthesisUtterance(text);
+ utterance.lang='en-GB';
+ utterance.rate=.95;
+ utterance.onstart=()=>{$('reactor').classList.add('speaking');$('coreState').textContent='SPEAKING'};
+ utterance.onend=()=>{$('reactor').classList.remove('speaking');$('coreState').textContent='AWAITING COMMAND'};
+ speechSynthesis.speak(utterance);
+}
+function stopSpeaking(){speechSynthesis.cancel();}
+
+let stream;
+async function startCamera(){
+ try{
+  stream=await navigator.mediaDevices.getUserMedia({video:true,audio:false});
+  $('camera').srcObject=stream;
+  $('cameraStatus').textContent='Camera connected. Visual AI analysis is not yet configured.';
+  $('visionStatus').textContent='Camera active';
+ }catch(e){$('cameraStatus').textContent='Camera permission denied or unavailable.';}
+}
+function stopCamera(){
+ if(stream)stream.getTracks().forEach(t=>t.stop());
+ $('camera').srcObject=null;
+ $('cameraStatus').textContent='Camera offline';
+ $('visionStatus').textContent='Standby';
+}
+
+function addMemory(){
+ const input=$('memoryInput');
+ const value=input.value.trim();
+ if(!value)return;
+ const memories=JSON.parse(localStorage.getItem('jarvis_memories')||'[]');
+ memories.push(value);
+ localStorage.setItem('jarvis_memories',JSON.stringify(memories));
+ input.value='';
+ renderMemories();
+}
+function renderMemories(){
+ const list=$('memoryList');
+ list.replaceChildren();
+ const memories=JSON.parse(localStorage.getItem('jarvis_memories')||'[]');
+ memories.forEach((memory,index)=>{
+  const row=document.createElement('div');
+  row.className='stat';
+  const label=document.createElement('span');
+  label.textContent=memory;
+  const del=document.createElement('button');
+  del.className='btn';
+  del.textContent='DELETE';
+  del.onclick=()=>{
+   const items=JSON.parse(localStorage.getItem('jarvis_memories')||'[]');
+   items.splice(index,1);
+   localStorage.setItem('jarvis_memories',JSON.stringify(items));
+   renderMemories();
+  };
+  row.append(label,del);
+  list.appendChild(row);
+ });
+}
+function searchWeb(){
+ const q=$('searchInput').value.trim();
+ if(q)window.open('https://www.google.com/search?q='+encodeURIComponent(q),'_blank');
+}
+function updateClock(){
+ $('clock').textContent=new Date().toLocaleString();
+}
+updateClock();
+setInterval(updateClock,1000);
+renderMemories();
+</script>
 </body>
 </html>
